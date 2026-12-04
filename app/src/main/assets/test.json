@@ -860,7 +860,7 @@
     ]
   },
   {
-    "group": "Finder 视频号配置",
+    "group": "Finder 视频号",
     "configs": [
       {
         "key": "clicfg_finder_comment_voice_input",
@@ -1018,8 +1018,43 @@
     ]
   },
   {
+    "group": "Login 登录",
+    "configs": [
+      {
+        "key": "clicfg_login_passkey_entry_android",
+        "title": "通行密钥设置入口",
+        "version": {
+          "min": "8.0.81.3220.0x28005110"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_setting_google_account_entry_enable",
+        "title": "设置页 Google 账号绑定入口",
+        "version": {
+          "min": "8.0.81.3220.0x28005110"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      }
+    ]
+  },
+  {
     "group": "MsgSend 消息发送",
     "configs": [
+      {
+        "key": "clicfg_forward_record_three_layer",
+        "title": "合并转发聊天记录支持三层嵌套",
+        "version": {
+          "min": "8.0.81.3220.0x28005110"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
       {
         "key": "clicfg_batch_revoke_msg_enable",
         "title": "批量撤回菜单",
