@@ -4,6 +4,7 @@ on:
   push:
     branches: [ main ]
     paths:
+      - ".github/scripts/build_preview_data.py"
       - ".github/workflows/deploy_pages.yml"
       - "app/src/main/assets/test.json"
       - "previews/**"
@@ -19,11 +20,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     if: github.repository == 'HdShare/WABTest'
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -36,13 +34,21 @@ jobs:
 
       - name: Build Pages
         run: |
-          cp app/src/main/assets/test.json previews/test.json
+          python3 .github/scripts/build_preview_data.py
 
       - name: Upload Artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: previews
 
+  deploy:
+    if: github.repository == 'HdShare/WABTest'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

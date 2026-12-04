@@ -535,7 +535,7 @@
       padding: 0.24rem 0.46rem;
       border: 1px solid color-mix(in srgb, var(--line-strong) 58%, transparent);
       border-radius: 999px;
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      background: color-mix(in srgb, var(--surface) 60%, transparent);
       box-shadow: 0 3px 10px color-mix(in srgb, var(--ink) 8%, transparent);
       color: var(--ink);
       font-family: var(--display);
@@ -1241,60 +1241,6 @@
         };
       }
 
-      async function loadIgnoreReason(item) {
-        const response = await fetch(configPath(item, "no-preview.json"), {
-          cache: "no-store"
-        });
-
-        if (response.status === 404) return "";
-        if (!response.ok) {
-          throw new Error(`${item.key}/no-preview.json 请求失败：HTTP ${response.status}`);
-        }
-
-        let marker;
-        try {
-          marker = await response.json();
-        } catch (_) {
-          throw new Error(`${item.key}/no-preview.json 不是有效 JSON`);
-        }
-
-        const reason = String(marker?.reason || "").trim();
-        if (!reason) {
-          throw new Error(`${item.key}/no-preview.json 缺少 reason`);
-        }
-        return reason;
-      }
-
-      async function imageExists(item, kind) {
-        const response = await fetch(imagePath(item, kind), {
-          method: "HEAD",
-          cache: "no-store"
-        });
-        if (!response.ok) return false;
-        const contentType = response.headers.get("content-type") || "";
-        return !contentType
-          || contentType.startsWith("image/")
-          || contentType === "application/octet-stream";
-      }
-
-      async function mapWithConcurrency(values, limit, mapper) {
-        const results = new Array(values.length);
-        let nextIndex = 0;
-
-        async function worker() {
-          while (nextIndex < values.length) {
-            const index = nextIndex;
-            nextIndex += 1;
-            results[index] = await mapper(values[index], index);
-          }
-        }
-
-        const workerCount = Math.min(limit, values.length);
-        if (workerCount === 0) return results;
-        await Promise.all(Array.from({ length: workerCount }, () => worker()));
-        return results;
-      }
-
       async function loadPreviewData() {
         const response = await fetch("./test.json", { cache: "no-store" });
         if (!response.ok) {
@@ -1333,43 +1279,32 @@
             if (!["input", "switch", "single_choice"].includes(uiType)) {
               throw new Error(`${key} 的 UI 类型无效：${uiType}`);
             }
-            nextItems.push({
+            const preview = config.preview;
+            const availabilityKeys = ["hasOld", "hasNew", "hasOldThumbnail", "hasNewThumbnail"];
+            if (!preview
+              || availabilityKeys.some((name) => typeof preview[name] !== "boolean")
+              || typeof preview.ignoredReason !== "string") {
+              throw new Error(`${key} 缺少预览状态，请先运行 python .github/scripts/build_preview_data.py`);
+            }
+            const ignoredReason = preview.ignoredReason.trim();
+            nextItems.push(prepareItem({
               group: groupTitle,
               key,
               title: String(config.title || key),
               desc: String(config.desc || ""),
               versionMin: String(version.min || ""),
-              versionMax: String(version.max || "")
-            });
-          });
-        });
-
-        const resolvedItems = await mapWithConcurrency(nextItems, 6, async (item) => {
-          const ignoredReason = await loadIgnoreReason(item);
-          if (ignoredReason) {
-            return prepareItem({
-              ...item,
-              ignored: true,
+              versionMax: String(version.max || ""),
+              ignored: Boolean(ignoredReason),
               ignoredReason,
-              hasOld: false,
-              hasNew: false
-            });
-          }
-
-          const [hasOld, hasNew] = await Promise.all([
-            imageExists(item, "old"),
-            imageExists(item, "new")
-          ]);
-          return prepareItem({
-            ...item,
-            ignored: false,
-            ignoredReason: "",
-            hasOld,
-            hasNew
+              hasOld: !ignoredReason && preview.hasOld,
+              hasNew: !ignoredReason && preview.hasNew,
+              hasOldThumbnail: !ignoredReason && preview.hasOld && preview.hasOldThumbnail,
+              hasNewThumbnail: !ignoredReason && preview.hasNew && preview.hasNewThumbnail
+            }));
           });
         });
 
-        return { groups: nextGroups, items: resolvedItems };
+        return { groups: nextGroups, items: nextItems };
       }
 
       function populateGroups() {
@@ -1407,7 +1342,7 @@
         elements.empty.hidden = false;
         elements.emptyTitle.textContent = "无法读取 test.json";
         elements.emptyMessage.textContent = window.location.protocol === "file:"
-          ? "浏览器不允许 file:// 页面读取同目录 JSON。请在项目目录运行 python -m http.server 8000 --directory previews，再打开 http://localhost:8000/。"
+          ? "浏览器不允许 file:// 页面读取同目录 JSON。请先运行 python .github/scripts/build_preview_data.py，再运行 python -m http.server 8000 --directory previews，再打开 http://localhost:8000/。"
           : error.message;
         elements.emptyReset.textContent = "重新加载";
         elements.resultCount.textContent = "0";
@@ -1421,7 +1356,7 @@
         setFilterControlsDisabled(true);
         elements.grid.setAttribute("aria-busy", "true");
         elements.resultCount.textContent = "…";
-        elements.resultLabel.textContent = "正在读取 test.json";
+        elements.resultLabel.textContent = "正在加载预览列表";
 
         try {
           const loaded = await loadPreviewData();
@@ -1571,10 +1506,11 @@
         }
 
         const hasImage = kind === "old" ? item.hasOld : item.hasNew;
+        const hasThumbnail = kind === "old" ? item.hasOldThumbnail : item.hasNewThumbnail;
         const missing = createMissingShot(kind, hasImage);
-        missing.hidden = hasImage;
+        missing.hidden = hasThumbnail;
 
-        if (hasImage) {
+        if (hasThumbnail) {
           const image = document.createElement("img");
           image.alt = `${item.title} · ${labelText}`;
           image.loading = "lazy";

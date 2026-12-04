@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Build preview test.json with screenshot availability using the standard library.
+
+Before serving the preview locally, run:
+    python .github/scripts/build_preview_data.py
+    python -m http.server 8000 --bind 127.0.0.1 --directory previews
+
+The generated test.json is a deployment artifact, not an application asset.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+PREVIEW_DIRECTORY = REPOSITORY_ROOT / "previews"
+DEFAULT_SOURCE = REPOSITORY_ROOT / "app/src/main/assets/test.json"
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE, help="application configuration JSON")
+    parser.add_argument(
+        "--config-directory", type=Path, default=PREVIEW_DIRECTORY / "config",
+        help="directory containing screenshot folders and no-preview.json markers",
+    )
+    parser.add_argument("--output", type=Path, default=PREVIEW_DIRECTORY / "test.json", help="generated website JSON")
+    return parser.parse_args()
+
+
+def read_preview(directory: Path) -> dict[str, bool | str]:
+    reason = ""
+    marker = directory / "no-preview.json"
+    if marker.exists():
+        content = json.loads(marker.read_text(encoding="utf-8"))
+        if not isinstance(content, dict) or not isinstance(content.get("reason"), str):
+            raise ValueError(f"{marker}: reason must be a non-empty string")
+        reason = content["reason"].strip()
+        if not reason:
+            raise ValueError(f"{marker}: reason must be a non-empty string")
+
+    has_old = not reason and (directory / "old.webp").is_file()
+    has_new = not reason and (directory / "new.webp").is_file()
+    return {
+        "hasOld": bool(has_old),
+        "hasNew": bool(has_new),
+        "hasOldThumbnail": bool(has_old and (directory / "old.thumb.webp").is_file()),
+        "hasNewThumbnail": bool(has_new and (directory / "new.thumb.webp").is_file()),
+        "ignoredReason": reason,
+    }
+
+
+def build_preview_data(source: Path, config_directory: Path) -> list[dict]:
+    if not config_directory.is_dir():
+        raise ValueError(f"screenshot directory does not exist: {config_directory}")
+    groups = json.loads(source.read_text(encoding="utf-8"))
+    if not isinstance(groups, list):
+        raise ValueError("configuration JSON must be an array")
+
+    seen_keys: set[str] = set()
+    for group_index, group in enumerate(groups, 1):
+        if not isinstance(group, dict) or not isinstance(group.get("group"), str):
+            raise ValueError(f"group {group_index}: group must be a string")
+        configs = group.get("configs", [])
+        if not isinstance(configs, list):
+            raise ValueError(f"group {group_index}: configs must be an array")
+        for config_index, config in enumerate(configs, 1):
+            key = config.get("key") if isinstance(config, dict) else None
+            if not isinstance(key, str) or not key.strip():
+                raise ValueError(f"group {group_index}, config {config_index}: key is required")
+            key = key.strip()
+            if key in {".", ".."} or "/" in key or "\\" in key:
+                raise ValueError(f"invalid screenshot folder key: {key}")
+            if key in seen_keys:
+                raise ValueError(f"duplicate config key: {key}")
+            seen_keys.add(key)
+            config["preview"] = read_preview(config_directory / key)
+    return groups
+
+
+def main() -> int:
+    args = parse_args()
+    source = args.source.expanduser().resolve()
+    output = args.output.expanduser().resolve()
+    if source == output:
+        print("error: output must differ from the application configuration source", file=sys.stderr)
+        return 2
+
+    temporary = output.with_name(f".{output.name}.{os.getpid()}.tmp")
+    try:
+        groups = build_preview_data(source, args.config_directory.expanduser().resolve())
+        data = json.dumps(groups, ensure_ascii=False, indent=2) + "\n"
+        temporary.write_text(data, encoding="utf-8", newline="\n")
+        os.replace(temporary, output)
+    except (OSError, ValueError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    finally:
+        temporary.unlink(missing_ok=True)
+
+    previews = [config["preview"] for group in groups for config in group.get("configs", [])]
+    ignored = sum(bool(preview["ignoredReason"]) for preview in previews)
+    complete = sum(preview["hasOld"] and preview["hasNew"] for preview in previews)
+    missing_thumbnails = sum(
+        preview[f"has{kind}"] and not preview[f"has{kind}Thumbnail"]
+        for preview in previews for kind in ("Old", "New")
+    )
+    print(
+        f"Generated {output}: {len(previews)} configs, {complete} complete, "
+        f"{len(previews) - complete - ignored} missing, {ignored} ignored, "
+        f"{missing_thumbnails} missing thumbnails"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
