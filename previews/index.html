@@ -1207,8 +1207,8 @@
         return `./config/${encodeURIComponent(item.key)}/${fileName}`;
       }
 
-      function imagePath(item, kind) {
-        return configPath(item, `${kind}.webp`);
+      function imagePath(item, kind, thumbnail = false) {
+        return configPath(item, `${kind}${thumbnail ? ".thumb" : ""}.webp`);
       }
 
       function normalizeVersion(value) {
@@ -1571,12 +1571,11 @@
         }
 
         const hasImage = kind === "old" ? item.hasOld : item.hasNew;
-        const missing = createMissingShot(kind);
+        const missing = createMissingShot(kind, hasImage);
         missing.hidden = hasImage;
 
         if (hasImage) {
           const image = document.createElement("img");
-          image.src = imagePath(item, kind);
           image.alt = `${item.title} · ${labelText}`;
           image.loading = "lazy";
           image.decoding = "async";
@@ -1586,6 +1585,7 @@
             image.remove();
             missing.hidden = false;
           }, { once: true });
+          image.src = imagePath(item, kind, true);
           shot.append(image);
         }
 
@@ -1603,12 +1603,13 @@
         return ignored;
       }
 
-      function createMissingShot(kind) {
+      function createMissingShot(kind, thumbnail = false) {
         const missing = createElement("span", "missing-shot");
+        const label = kind === "old" ? "旧版" : "新版";
         missing.append(
           createElement("span", "missing-icon", "⊘"),
-          createElement("strong", "", kind === "old" ? "缺少旧版截图" : "缺少新版截图"),
-          createElement("small", "", `${kind}.webp`)
+          createElement("strong", "", `缺少${label}${thumbnail ? "缩略图" : "截图"}`),
+          createElement("small", "", `${kind}${thumbnail ? ".thumb" : ""}.webp`)
         );
         return missing;
       }
