@@ -113,6 +113,66 @@
     "group": "Chatting 会话",
     "configs": [
       {
+        "key": "clicfg_chatting_media_group_collapse_tongue",
+        "title": "聊天合集悬浮收起",
+        "version": {
+          "min": "8.0.81.3220.0x28005110"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_image_edit_add_to_emoticon_android",
+        "title": "图片编辑后添加到表情",
+        "version": {
+          "min": "8.0.81.3220.0x28005110"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_reminder_feature",
+        "title": "「提醒」功能总开关",
+        "version": {
+          "min": "8.0.81.3220.0x28005110"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_reminder_recommend_time",
+        "title": "「提醒」推荐时间",
+        "version": {
+          "min": "8.0.81.3220.0x28005110"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_reminder_repeat",
+        "title": "「提醒」重复提醒",
+        "version": {
+          "min": "8.0.81.3220.0x28005110"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_reminder_system_alarm",
+        "title": "「提醒」系统闹钟",
+        "version": {
+          "min": "8.0.81.3220.0x28005110"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
         "key": "clicfg_chatfooter_paste_bubble",
         "title": "聊天输入框粘贴浮窗",
         "version": {
@@ -803,6 +863,16 @@
     "group": "F2F 面对面",
     "configs": [
       {
+        "key": "clicfg_android_f2f_qrcode_forward_to_chat",
+        "title": "收款二维码转发到聊天",
+        "version": {
+          "min": "8.0.81.3220.0x28005110"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
         "key": "clicfg_use_new_my_qrcode",
         "title": "个人二维码页面使用新样式",
         "version": {
@@ -818,6 +888,36 @@
   {
     "group": "Fav 收藏",
     "configs": [
+      {
+        "key": "clicfg_fav_chat_multi_select_enable",
+        "title": "聊天页收藏多选",
+        "version": {
+          "min": "8.0.81.3220.0x28005110"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_fav_hide_txt_edit_android_enable",
+        "title": "收藏文本详情隐藏编辑内容",
+        "version": {
+          "min": "8.0.81.3220.0x28005110"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_fav_new_multselect",
+        "title": "收藏新版多选",
+        "version": {
+          "min": "8.0.81.3220.0x28005110"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
       {
         "key": "clicfg_fav_search_audio_input_android",
         "title": "收藏搜索栏语音输入",
@@ -1105,6 +1205,16 @@
   {
     "group": "Notification 通知",
     "configs": [
+      {
+        "key": "clicfg_star_friend_notification_switch",
+        "title": "星标朋友消息通知",
+        "version": {
+          "min": "8.0.81.3220.0x28005110"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
       {
         "key": "clicfg_notification_avatar_switch",
         "title": "通知显示内容 - 显示头像",
