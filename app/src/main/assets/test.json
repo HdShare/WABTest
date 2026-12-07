@@ -3,6 +3,28 @@
     "group": "Debug 调试",
     "configs": [
       {
+        "type": "repairer",
+        "key": "RepairerConfig_ScreenShotActionSkipScreenshot_Int",
+        "title": "截图中隐藏操作按钮",
+        "version": {
+          "min": "8.0.80.3200.0x28005010"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "type": "repairer",
+        "key": "RepairerConfig_AssistInTablet_Int",
+        "title": "是否使用平板登录",
+        "version": {
+          "min": "8.0.68.3020.0x28004432"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
         "key": "clicfg_conv_recycler_view",
         "title": "会话列表 使用 RecyclerView",
         "desc": "Conversation 会话列表",
