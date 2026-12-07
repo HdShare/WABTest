@@ -14,22 +14,22 @@
         }
       },
       {
-        "type": "repairer",
-        "key": "RepairerConfig_AssistInTablet_Int",
-        "title": "是否使用平板登录",
+        "key": "clicfg_conv_recycler_view",
+        "title": "会话列表 使用 RecyclerView",
+        "desc": "Conversation 会话列表",
         "version": {
-          "min": "8.0.68.3020.0x28004432"
+          "min": "8.0.78.3160.0x28004E10"
         },
         "ui": {
           "type": "switch"
         }
       },
       {
-        "key": "clicfg_conv_recycler_view",
-        "title": "会话列表 使用 RecyclerView",
-        "desc": "Conversation 会话列表",
+        "type": "repairer",
+        "key": "RepairerConfig_AssistInTablet_Int",
+        "title": "是否使用平板登录",
         "version": {
-          "min": "8.0.78.3160.0x28004E10"
+          "min": "8.0.68.3020.0x28004432"
         },
         "ui": {
           "type": "switch"
@@ -192,6 +192,16 @@
         "title": "「提醒」系统闹钟",
         "version": {
           "min": "8.0.81.3220.0x28005110"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_chatting_paste_keep_mic",
+        "title": "聊天空输入框粘贴后保留小话筒",
+        "version": {
+          "min": "8.0.80.3220.0x2800503E"
         },
         "ui": {
           "type": "switch"
@@ -1301,6 +1311,16 @@
     "group": "Scan 扫一扫",
     "configs": [
       {
+        "key": "clicfg_scan_album_picker_android",
+        "title": "扫一扫选图预览确认",
+        "version": {
+          "min": "8.0.80.3220.0x2800503E"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
         "key": "clicfg_scan_ai_history_android",
         "title": "扫一扫问AI历史会话入口",
         "version": {
@@ -1417,6 +1437,16 @@
   {
     "group": "Sns 朋友圈",
     "configs": [
+      {
+        "key": "clicfg_moments_like_icon_new_style_enabled_2026",
+        "title": "朋友圈点赞icon新样式开关",
+        "version": {
+          "min": "8.0.80.3220.0x2800503E"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
       {
         "key": "clicfg_android_sns_native_comment_dictation",
         "title": "朋友圈评论语音输入",
