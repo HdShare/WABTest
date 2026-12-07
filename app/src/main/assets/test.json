@@ -17,6 +17,9 @@
         "type": "repairer",
         "key": "RepairerConfig_Camera_CameraKitIsUseImproveILayout_Int",
         "title": "新版拍摄页面",
+        "version": {
+          "min": "8.0.31.2280.0x28001F34"
+        },
         "ui": {
           "type": "single_choice",
           "options": [
@@ -211,7 +214,7 @@
         "title": "长按菜单中将「连续朗读」与「翻译」顺序",
         "version": {
           "min": "8.0.79.3180.0x28004F10",
-          "max": "8.0.79.3200.0x28004F36"
+          "max": "8.0.80.3200.0x28005010"
         },
         "ui": {
           "type": "switch"
@@ -222,7 +225,7 @@
         "title": "聊天栏顶部小微任务入口",
         "version": {
           "min": "8.0.78.3180.0x28004E32",
-          "max": "8.0.79.3200.0x28004F32"
+          "max": "8.0.80.3200.0x28005010"
         },
         "ui": {
           "type": "switch"
@@ -267,7 +270,7 @@
         "title": "聊天输入框剪贴板粘贴入口",
         "version": {
           "min": "8.0.78.3160.0x28004E10",
-          "max": "8.0.78.3180.0x28004E30"
+          "max": "8.0.78.3180.0x28004E32"
         },
         "ui": {
           "type": "single_choice",
@@ -362,7 +365,7 @@
         "title": "文件消息支持「小微总结」（小微用户）",
         "version": {
           "min": "8.0.77.3160.0x28004D30",
-          "max": "8.0.79.3200.0x28004F32"
+          "max": "8.0.80.3200.0x28005010"
         },
         "ui": {
           "type": "switch"
@@ -493,7 +496,7 @@
         "title": "媒体文件折叠合集新长按菜单",
         "version": {
           "min": "8.0.76.3140.0x28004C30",
-          "max": "8.0.77.3160.0x28004D35"
+          "max": "8.0.78.3160.0x28004E10"
         },
         "ui": {
           "type": "switch"
@@ -513,7 +516,8 @@
         "key": "clicfg_file_selector_multi_select_and",
         "title": "系统文件选择器支持多选",
         "version": {
-          "min": "8.0.74.3100.0x28004A10"
+          "min": "8.0.74.3100.0x28004A10",
+          "max": "8.0.81.3220.0x28005110"
         },
         "ui": {
           "type": "switch"
@@ -534,7 +538,7 @@
         "title": "系统消息和拍一拍长按删除",
         "version": {
           "min": "8.0.74.3100.0x28004A10",
-          "max": "8.0.77.3160.0x28004D35"
+          "max": "8.0.78.3160.0x28004E10"
         },
         "ui": {
           "type": "switch"
@@ -544,7 +548,7 @@
         "key": "clicfg_file_bubble_middle_ellipsize",
         "title": "文件消息省略标题中间",
         "version": {
-          "min": "8.0.72.3100.0x28004835"
+          "min": "8.0.72.3100.0x28004833"
         },
         "ui": {
           "type": "switch"
@@ -574,7 +578,7 @@
         "key": "clicfg_voice_60min_auto_send",
         "title": "聊天语音支持连续截断60s自动发送",
         "version": {
-          "min": "8.0.70.3060.0x28004633"
+          "min": "8.0.69.3040.0x2800455A"
         },
         "ui": {
           "type": "switch"
@@ -584,7 +588,7 @@
         "key": "clicfg_chatting_voice_input_long_click",
         "title": "快捷语音输入支持长按",
         "version": {
-          "min": "8.0.70.3060.0x28004633"
+          "min": "8.0.69.3040.0x2800455A"
         },
         "ui": {
           "type": "switch"
@@ -594,8 +598,8 @@
         "key": "clicfg_mediagroup_sender_ui_visibility_2",
         "title": "媒体文件折叠合集",
         "version": {
-          "min": "8.0.70.3060.0x28004633",
-          "max": "8.0.77.3160.0x28004D35"
+          "min": "8.0.69.3040.0x2800455A",
+          "max": "8.0.78.3160.0x28004E10"
         },
         "ui": {
           "type": "single_choice",
@@ -620,7 +624,7 @@
         "title": "聊天输入栏大字体适配",
         "version": {
           "min": "8.0.69.3040.0x28004530",
-          "max": "8.0.79.3200.0x28004F36"
+          "max": "8.0.80.3200.0x28005010"
         },
         "ui": {
           "type": "switch"
@@ -664,7 +668,8 @@
         "key": "clicfg_msg_multi_select_copy_entrance",
         "title": "消息多选「复制」",
         "version": {
-          "min": "8.0.67.2980.0x28004310"
+          "min": "8.0.67.2980.0x28004310",
+          "max": "8.0.81.3220.0x28005110"
         },
         "ui": {
           "type": "switch"
@@ -674,7 +679,8 @@
         "key": "clicfg_msg_multi_select_hide_mail_entrance",
         "title": "隐藏消息多选「邮件」",
         "version": {
-          "min": "8.0.67.2980.0x28004310"
+          "min": "8.0.67.2980.0x28004310",
+          "max": "8.0.81.3220.0x28005110"
         },
         "ui": {
           "type": "switch"
@@ -684,7 +690,7 @@
         "key": "clicfg_chatting_trans_keep",
         "title": "聊天消息长按「翻译」菜单常驻",
         "version": {
-          "min": "8.0.66.2980.0x28004234"
+          "min": "8.0.66.2980.0x28004233"
         },
         "ui": {
           "type": "switch"
@@ -715,7 +721,7 @@
         "title": "消息多选「分析聊天记录」",
         "version": {
           "min": "8.0.65.2960.0x28004137",
-          "max": "8.0.76.3140.0x28004C30"
+          "max": "8.0.77.3160.0x28004D30"
         },
         "ui": {
           "type": "switch"
@@ -726,7 +732,7 @@
         "title": "消息多选「分析聊天记录」支持私聊",
         "version": {
           "min": "8.0.65.2960.0x28004137",
-          "max": "8.0.76.3140.0x28004C30"
+          "max": "8.0.77.3160.0x28004D30"
         },
         "ui": {
           "type": "switch"
@@ -767,7 +773,7 @@
         "title": "输入栏快捷语音输入",
         "version": {
           "min": "8.0.62.2900.0x28003E39",
-          "max": "8.0.70.3060.0x28004633"
+          "max": "8.0.72.3100.0x28004833"
         },
         "ui": {
           "type": "switch"
@@ -826,7 +832,7 @@
         "key": "clicfg_conv_unread_mode_android",
         "title": "会话列表未读模式",
         "version": {
-          "min": "8.0.72.3100.0x28004835"
+          "min": "8.0.72.3100.0x28004833"
         },
         "ui": {
           "type": "switch"
@@ -841,7 +847,8 @@
         "key": "clicfg_repairerconfig_enable_bottom_bar_edge_to_edge_switch",
         "title": "底部栏 Edge2Edge",
         "version": {
-          "min": "8.0.79.3180.0x28004F10"
+          "min": "8.0.79.3180.0x28004F10",
+          "max": "8.0.80.3200.0x28005013"
         },
         "ui": {
           "type": "switch"
@@ -877,7 +884,7 @@
         "title": "个人二维码页面使用新样式",
         "version": {
           "min": "8.0.70.3060.0x28004633",
-          "max": "8.0.72.3100.0x28004835"
+          "max": "8.0.74.3120.0x28004A34"
         },
         "ui": {
           "type": "switch"
@@ -951,7 +958,7 @@
         "key": "clicfg_local_markdown_file_preview_enable",
         "title": "markdown 文件支持预览",
         "version": {
-          "min": "8.0.72.3100.0x28004835"
+          "min": "8.0.71.3080.0x28004733"
         },
         "ui": {
           "type": "switch"
@@ -966,7 +973,8 @@
         "key": "clicfg_finder_comment_voice_input",
         "title": "视频号评论语音输入",
         "version": {
-          "min": "8.0.78.3180.0x28004E35"
+          "min": "8.0.78.3180.0x28004E35",
+          "max": "8.0.81.3220.0x28005110"
         },
         "ui": {
           "type": "switch"
@@ -1057,7 +1065,7 @@
         "title": "未设置标签的朋友 显示 批量设置 菜单",
         "version": {
           "min": "8.0.70.3060.0x28004633",
-          "max": "8.0.79.3200.0x28004F36"
+          "max": "8.0.80.3200.0x28005010"
         },
         "ui": {
           "type": "switch"
@@ -1082,8 +1090,8 @@
         "key": "clicfg_new_setting",
         "title": "新设置页",
         "version": {
-          "min": "8.0.66.2980.0x28004234",
-          "max": "8.0.74.3120.0x28004A34"
+          "min": "8.0.66.2980.0x28004233",
+          "max": "8.0.76.3140.0x28004C30"
         },
         "ui": {
           "type": "switch"
@@ -1093,8 +1101,8 @@
         "key": "clicfg_setting_search",
         "title": "新设置页搜索",
         "version": {
-          "min": "8.0.66.2980.0x28004234",
-          "max": "8.0.74.3120.0x28004A34"
+          "min": "8.0.66.2980.0x28004233",
+          "max": "8.0.76.3140.0x28004C30"
         },
         "ui": {
           "type": "switch"
@@ -1159,7 +1167,7 @@
         "key": "clicfg_batch_revoke_msg_enable",
         "title": "批量撤回菜单",
         "version": {
-          "min": "8.0.66.2980.0x28004234"
+          "min": "8.0.66.2980.0x28004233"
         },
         "ui": {
           "type": "switch"
@@ -1194,7 +1202,7 @@
         "key": "clicfg_direct_to_multitask_enable",
         "title": "星标总开关",
         "version": {
-          "min": "8.0.54.2740.0x28003634"
+          "min": "8.0.54.2760.0x28003634"
         },
         "ui": {
           "type": "switch"
@@ -1244,7 +1252,7 @@
         "key": "clicfg_chatroom_info_search",
         "title": "群资料页搜索成员入口",
         "version": {
-          "min": "8.0.57.2800.0x28003933"
+          "min": "8.0.57.2820.0x28003932"
         },
         "ui": {
           "type": "switch"
@@ -1314,7 +1322,8 @@
         "key": "clicfg_scan_mix_main_switch",
         "title": "扫一扫新版样式配置",
         "version": {
-          "min": "8.0.69.3040.0x2800453E"
+          "min": "8.0.69.3040.0x2800453E",
+          "max": "8.0.70.3060.0x28004633"
         },
         "ui": {
           "type": "switch"
@@ -1340,7 +1349,7 @@
         "title": "转发截图入口",
         "version": {
           "min": "8.0.63.2920.0x28003F32",
-          "max": "8.0.70.3060.0x28004633"
+          "max": "8.0.72.3100.0x28004833"
         },
         "ui": {
           "type": "switch"
@@ -1450,7 +1459,8 @@
         "key": "clicfg_moments_like_easter_egg_haptic_style_android",
         "title": "朋友圈点赞彩蛋震动",
         "version": {
-          "min": "8.0.79.3200.0x28004F36"
+          "min": "8.0.79.3200.0x28004F36",
+          "max": "8.0.81.3220.0x28005110"
         },
         "ui": {
           "type": "single_choice",
@@ -1528,7 +1538,8 @@
         "key": "clicfg_moments_read_count_display_enabled",
         "title": "朋友圈本人动态显示阅读数",
         "version": {
-          "min": "8.0.77.3141.0x28004D1B"
+          "min": "8.0.77.3141.0x28004D1B",
+          "max": "8.0.81.3220.0x28005110"
         },
         "ui": {
           "type": "switch"
@@ -1660,7 +1671,7 @@
         "key": "clicfg_sns_visibility_setting_use_flutter_switch_2026",
         "title": "朋友圈可见性使用 Flutter 开关",
         "version": {
-          "min": "8.0.72.3100.0x28004835"
+          "min": "8.0.72.3100.0x28004833"
         },
         "ui": {
           "type": "switch"
@@ -1670,7 +1681,7 @@
         "key": "clicfg_sns_flutter_self_page",
         "title": "朋友圈个人页使用 Flutter",
         "version": {
-          "min": "8.0.68.3020.0x28004434"
+          "min": "8.0.68.3020.0x28004432"
         },
         "ui": {
           "type": "switch"
@@ -1695,7 +1706,7 @@
         "key": "clicfg_webview_debug",
         "title": "WebView 调试菜单",
         "version": {
-          "min": "8.0.40"
+          "min": "8.0.30.2260.0x28001E36"
         },
         "ui": {
           "type": "switch"
@@ -1740,7 +1751,7 @@
         "key": "clicfg_android_show_weclaw_bot_forward_entrance",
         "title": "转到其他应用 显示 WeClawBot 入口",
         "version": {
-          "min": "8.0.72.3100.0x28004835"
+          "min": "8.0.72.3100.0x28004833"
         },
         "ui": {
           "type": "switch"
@@ -1750,7 +1761,7 @@
         "key": "clicfg_weclaw_show_status",
         "title": "WeClawBot 在线状态",
         "version": {
-          "min": "8.0.72.3100.0x28004835"
+          "min": "8.0.72.3100.0x28004833"
         },
         "ui": {
           "type": "switch"
