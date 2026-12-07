@@ -10,16 +10,19 @@ import java.io.File
 object ExptManager {
     private val uin by lazy { ConfigWrapper.get("system_config_prefs").getUin() }
     private val appKeyName by lazy { "${uin}_WxExptAppKeyMmkv" }
-    private val appKeyMmkv by lazy { MMKVWrapper.get(appKeyName) }
+    private val appKeyMmkv by lazy { MMKVWrapper.get(appKeyName, MMKVWrapper.SINGLE_PROCESS_MODE) }
     private val appIdName by lazy { "${uin}_WxExptAppIdMmkv" }
-    private val appIdMmkv by lazy { MMKVWrapper.get(appIdName) }
+    private val appIdMmkv by lazy { MMKVWrapper.get(appIdName, MMKVWrapper.SINGLE_PROCESS_MODE) }
 
     private const val FAKE_EXPT_ID = 99999
 
+    private fun getMmkvFiles(): List<File> {
+        val rootDir = File(HostData.appContext.filesDir, "mmkv")
+        return listOf(File(rootDir, appKeyName), File(rootDir, appIdName))
+    }
+
     fun delMmkvFiles(): Boolean {
-        val rootDir = "${HostData.appContext.filesDir.absolutePath}/mmkv"
-        val appKeyFile = File(rootDir, appKeyName)
-        val appIdFile = File(rootDir, appIdName)
+        val (appKeyFile, appIdFile) = getMmkvFiles()
         return appKeyFile.delete() && appIdFile.delete()
     }
 

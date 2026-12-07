@@ -7,15 +7,18 @@ import io.github.hdshare.wabtest.hook.HostData.toHostClazz
 class MMKVWrapper private constructor(private val mmkv: Any) {
 
     companion object {
-        private fun mmkvWithID(mmapID: String): Any {
+        const val SINGLE_PROCESS_MODE = 1 shl 0
+        const val MULTI_PROCESS_MODE = 1 shl 1
+
+        private fun mmkvWithID(mmapID: String, mode: Int): Any {
             return "com.tencent.mmkv.MMKV".toHostClazz().resolve().firstMethod {
                 name = "mmkvWithID"
-                parameters(String::class)
-            }.invoke(mmapID)!!
+                parameters(String::class, Int::class)
+            }.invoke(mmapID, mode)!!
         }
 
-        fun get(name: String): MMKVWrapper {
-            return MMKVWrapper(mmkvWithID(name))
+        fun get(name: String, mode: Int): MMKVWrapper {
+            return MMKVWrapper(mmkvWithID(name, mode))
         }
     }
 
