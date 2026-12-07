@@ -83,7 +83,7 @@ android {
         outputs.filterIsInstance<BaseVariantOutputImpl>()
             .forEach { output ->
                 val projectName = rootProject.name
-                output.outputFileName = "${projectName}-${flavorName}-${buildType.name}-v$versionName.apk"
+                output.outputFileName = "${projectName}-${flavorName}-v$versionName-${buildType.name}.apk"
             }
     }
 
