@@ -30,7 +30,7 @@ android {
         minSdk = 28
         targetSdk = 37
         versionCode = gitVersionCode
-        versionName = "1.2.2.$gitVersionSuffix"
+        versionName = "1.3.0.$gitVersionSuffix"
         buildConfigField("String", "APP_NAME", "\"WABTest\"")
 
         ndk {
