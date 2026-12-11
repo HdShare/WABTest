@@ -1,30 +1,21 @@
-<p align="center">
-    <a href="https://github.com/HdShare/WABTest">
-        <img src="https://socialify.git.ci/HdShare/WABTest/image?description=1&font=Rokkitt&language=1&name=1&owner=1&theme=Auto" alt="socialify"/>
-    </a>
-</p>
+# WABTest
 
-<p align="center">
-    <a href="https://github.com/HdShare/WABTest/releases">
-        <img src="https://img.shields.io/github/downloads/HdShare/WABTest/total?style=flat-square&label=GithubRepo&labelColor=1b1f23&color=eeeeee" alt="downloads">
-    </a>
-    <a href="https://github.com/HdShare/WABTest/stargazers">
-        <img src="https://img.shields.io/github/stars/HdShare/WABTest?style=flat-square&label=Stars&labelColor=1b1f23&color=dfb317" alt="stars">
-    </a>
-    <a href="https://github.com/HdShare/WABTest/network/members">
-        <img src="https://img.shields.io/github/forks/HdShare/WABTest?style=flat-square&label=Forks&labelColor=1b1f23&color=97ca00" alt="forks">
-    </a>
-    <a href="https://github.com/HdShare/WABTest/issues">
-        <img src="https://img.shields.io/github/issues/HdShare/WABTest?style=flat-square&label=Issues&labelColor=1b1f23&color=007ec6" alt="issues">
-    </a>
-</p>
+[![Releases](https://img.shields.io/badge/releases-v1.3.0-07C160.svg)](https://github.com/HdShare/WABTest/releases/latest)
 
-## 说明:
+对本地灰度实验功能进行控制。
 
-WeChat ABTest
+## 说明
 
 > 在 GitHub 点击右上角 ⭐ Star 以支持我在空余时间继续开发
 
 - 一切开发旨在学习，请勿用于非法用途
-- 如果某功能被大量运用于非法用途，那么该功能将会被移除
 - 鉴于项目的特殊性，开发团队可能随时**停止更新**或**删除项目**
+
+## 鸣谢
+
+- [YukiHook](https://github.com/HighCapable/YukiHook): 一个现代化的 Hook API 与 Xposed 模块解决方案。
+- [KavaRef](https://github.com/HighCapable/KavaRef): 一个使用 Kotlin 实现的现代化 Java 反射。
+
+## 推荐
+
+- [WCLab](https://github.com/huami1314/WCLab): 在 iPhone 上开关微信灰度实验。
