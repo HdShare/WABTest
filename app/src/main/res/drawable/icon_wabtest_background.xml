@@ -5,7 +5,7 @@
     android:viewportHeight="512">
     <group>
         <path
-            android:fillColor="#FF219F94"
+            android:fillColor="#FF07C160"
             android:pathData="M0,0h512v512h-512" />
     </group>
 </vector>

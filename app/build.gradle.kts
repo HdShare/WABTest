@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.devtools.ksp)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.kotlin.compose)
 }
 
 val gitVersionCode = rootProject.extra["gitVersionCode"] as Int
@@ -17,7 +18,12 @@ val ketStorePath: String? = System.getenv("KEY_STORE_PATH")
 
 android {
     namespace = "io.github.hdshare.wabtest"
-    compileSdk = 37
+
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "io.github.hdshare.wabtest"
@@ -26,10 +32,16 @@ android {
         versionCode = gitVersionCode
         versionName = "1.2.2.$gitVersionSuffix"
         buildConfigField("String", "APP_NAME", "\"WABTest\"")
+
+        ndk {
+            //noinspection ChromeOsAbiSupport
+            abiFilters += listOf("arm64-v8a")
+        }
     }
 
     buildFeatures {
         buildConfig = true
+        compose = true
     }
 
     androidResources {
@@ -51,7 +63,7 @@ android {
 
     buildTypes {
         release {
-            signingConfig = if (!ketStorePath.isNullOrBlank()) signingConfigs.findByName("ci") else signingConfigs.findByName("debug")
+            signingConfig = signingConfigs.findByName(if (!ketStorePath.isNullOrBlank()) "ci" else "debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -59,10 +71,10 @@ android {
     }
 
     flavorDimensions += "runtime"
-
     productFlavors {
         create("modern") {
             dimension = "runtime"
+            isDefault = true
         }
         create("legacy") {
             dimension = "runtime"
@@ -82,8 +94,7 @@ android {
     applicationVariants.all {
         outputs.filterIsInstance<BaseVariantOutputImpl>()
             .forEach { output ->
-                val projectName = rootProject.name
-                output.outputFileName = "${projectName}-${flavorName}-v$versionName-${buildType.name}.apk"
+                output.outputFileName = "${rootProject.name}-${flavorName}-v$versionName-${buildType.name}.apk"
             }
     }
 
@@ -127,4 +138,11 @@ dependencies {
     implementation(libs.kavaref.extension)
 
     implementation(libs.kotlinx.serialization.json)
+
+    implementation(libs.androidx.activity.compose)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.animation)
+    implementation(libs.androidx.compose.foundation)
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.ui.graphics)
 }
