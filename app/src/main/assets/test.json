@@ -1002,11 +1002,51 @@
     "group": "Finder 视频号",
     "configs": [
       {
+        "key": "clicfg_finder_bullet_emoticon_panel",
+        "title": "弹幕输入面板显示系统表情",
+        "version": {
+          "min": "8.0.80.3200.0x28005013"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
         "key": "clicfg_finder_comment_voice_input",
         "title": "视频号评论语音输入",
         "version": {
           "min": "8.0.78.3180.0x28004E35",
           "max": "8.0.81.3220.0x28005110"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_finder_comment_left_fold_icon",
+        "title": "视频号评论区左侧收起图标",
+        "version": {
+          "min": "8.0.78.3180.0x28004E32"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_finder_video_bullet_reply",
+        "title": "弹幕喜欢与回复操作菜单",
+        "version": {
+          "min": "8.0.58.2840.0x28003A33"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_enable_finder_comment_emoji_add",
+        "title": "评论表情面板允许添加表情",
+        "version": {
+          "min": "8.0.55.2780.0x28003733"
         },
         "ui": {
           "type": "switch"
