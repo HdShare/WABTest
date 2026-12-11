@@ -63,9 +63,19 @@ def build_preview_data(source: Path, config_directory: Path) -> list[dict]:
         raise ValueError("configuration JSON must be an array")
 
     seen_keys: set[str] = set()
+    seen_groups: set[str] = set()
     for group_index, group in enumerate(groups, 1):
-        if not isinstance(group, dict) or not isinstance(group.get("group"), str):
-            raise ValueError(f"group {group_index}: group must be a string")
+        metadata = group.get("group") if isinstance(group, dict) else None
+        if not isinstance(metadata, dict):
+            raise ValueError(f"group {group_index}: group must be an object")
+        for field in ("key", "name"):
+            value = metadata.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"group {group_index}: group.{field} is required")
+        group_key = metadata["key"].strip()
+        if group_key in seen_groups:
+            raise ValueError(f"duplicate group key: {group_key}")
+        seen_groups.add(group_key)
         configs = group.get("configs", [])
         if not isinstance(configs, list):
             raise ValueError(f"group {group_index}: configs must be an array")
@@ -73,6 +83,9 @@ def build_preview_data(source: Path, config_directory: Path) -> list[dict]:
             key = config.get("key") if isinstance(config, dict) else None
             if not isinstance(key, str) or not key.strip():
                 raise ValueError(f"group {group_index}, config {config_index}: key is required")
+            name = config.get("name")
+            if not isinstance(name, str) or not name.strip():
+                raise ValueError(f"group {group_index}, config {config_index}: name is required")
             key = key.strip()
             if key in {".", ".."} or "/" in key or "\\" in key:
                 raise ValueError(f"invalid screenshot folder key: {key}")

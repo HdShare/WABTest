@@ -6,9 +6,17 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class TestItem(
     @SerialName("group")
-    var group: String = "",
+    var group: TestGroup = TestGroup(),
     @SerialName("configs")
     var configs: List<ConfigItem> = emptyList(),
+)
+
+@Serializable
+data class TestGroup(
+    @SerialName("key")
+    var key: String = "",
+    @SerialName("name")
+    var name: String = "",
 )
 
 @Serializable
@@ -17,8 +25,8 @@ data class ConfigItem(
     var type: ConfigType = ConfigType.EXPT,
     @SerialName("key")
     var key: String = "",
-    @SerialName("title")
-    var title: String = "",
+    @SerialName("name")
+    var name: String = "",
     @SerialName("desc")
     var desc: String = "",
     @SerialName("version")

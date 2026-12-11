@@ -1230,9 +1230,10 @@
           complete: !item.ignored && item.hasOld && item.hasNew,
           versionLabel: formatVersion(item.versionMin, item.versionMax),
           searchIndex: [
-            item.group,
+            item.groupKey,
+            item.groupName,
             item.key,
-            item.title,
+            item.name,
             item.versionMin,
             item.versionMax,
             item.desc,
@@ -1256,14 +1257,18 @@
         const nextItems = [];
         const seenKeys = new Set();
         source.forEach((groupEntry) => {
-          const groupTitle = groupEntry.group.trim();
+          const groupKey = groupEntry.group.key.trim();
+          const groupName = groupEntry.group.name.trim();
           const configs = Array.isArray(groupEntry.configs) ? groupEntry.configs : [];
-          nextGroups.push({ name: groupTitle, count: configs.length });
+          nextGroups.push({ key: groupKey, name: groupName, count: configs.length });
 
           configs.forEach((config, configIndex) => {
             const key = String(config?.key || "").trim();
             if (!key) {
-              throw new Error(`${groupTitle} 第 ${configIndex + 1} 项缺少 key`);
+              throw new Error(`${groupName} 第 ${configIndex + 1} 项缺少 key`);
+            }
+            if (typeof config.name !== "string" || !config.name.trim()) {
+              throw new Error(`${key} 缺少 name`);
             }
             if (seenKeys.has(key)) {
               throw new Error(`test.json 存在重复 key：${key}`);
@@ -1288,9 +1293,10 @@
             }
             const ignoredReason = preview.ignoredReason.trim();
             nextItems.push(prepareItem({
-              group: groupTitle,
+              groupKey,
+              groupName,
               key,
-              title: String(config.title || key),
+              name: config.name,
               desc: String(config.desc || ""),
               versionMin: String(version.min || ""),
               versionMax: String(version.max || ""),
@@ -1310,7 +1316,7 @@
       function populateGroups() {
         groups.forEach((group) => {
           const option = createElement("option", "", `${group.name} · ${group.count}`);
-          option.value = group.name;
+          option.value = group.key;
           option.disabled = group.count === 0;
           elements.group.append(option);
         });
@@ -1435,7 +1441,7 @@
           || (state.status === "complete" && item.complete)
           || (state.status === "missing" && !item.ignored && !item.complete)
           || (state.status === "ignored" && item.ignored);
-        const groupMatches = state.group === "all" || item.group === state.group;
+        const groupMatches = state.group === "all" || item.groupKey === state.group;
         const queryMatches = !state.query || item.searchIndex.includes(state.query);
         return statusMatches && groupMatches && queryMatches;
       }
@@ -1460,11 +1466,11 @@
         const head = createElement("div", "card-head");
         const kicker = createElement("div", "card-kicker");
         kicker.append(
-          createElement("span", "group-chip", item.group),
+          createElement("span", "group-chip", item.groupName),
           createElement("span", "version-chip", item.versionLabel)
         );
 
-        const title = createElement("h2", "card-title", item.title);
+        const title = createElement("h2", "card-title", item.name);
         const desc = createElement("p", "card-desc", item.desc);
         desc.hidden = !item.desc;
         head.append(kicker, title, desc);
@@ -1473,7 +1479,7 @@
         openButton.type = "button";
         openButton.setAttribute(
           "aria-label",
-          item.ignored ? `打开“${item.title}”忽略详情` : `打开“${item.title}”新旧截图对照`
+          item.ignored ? `打开“${item.name}”忽略详情` : `打开“${item.name}”新旧截图对照`
         );
         openButton.addEventListener("click", () => openViewer(index));
 
@@ -1512,7 +1518,7 @@
 
         if (hasThumbnail) {
           const image = document.createElement("img");
-          image.alt = `${item.title} · ${labelText}`;
+          image.alt = `${item.name} · ${labelText}`;
           image.loading = "lazy";
           image.decoding = "async";
           image.width = 921;
@@ -1595,8 +1601,8 @@
         if (!item) return;
 
         elements.viewerCounter.textContent = `${state.activeIndex + 1} / ${state.activeItems.length}`;
-        elements.viewerTitle.textContent = item.title;
-        elements.viewerGroup.textContent = item.group;
+        elements.viewerTitle.textContent = item.name;
+        elements.viewerGroup.textContent = item.groupName;
         elements.viewerVersion.textContent = item.versionLabel;
         const viewerDetails = [
           item.desc,
@@ -1634,7 +1640,7 @@
           return;
         }
 
-        image.alt = `${item.title} · ${label}`;
+        image.alt = `${item.name} · ${label}`;
         image.onerror = () => {
           image.hidden = true;
           missing.hidden = false;
