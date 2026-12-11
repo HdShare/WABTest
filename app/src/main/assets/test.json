@@ -19,7 +19,6 @@
       {
         "key": "clicfg_conv_recycler_view",
         "name": "会话列表 使用 RecyclerView",
-        "desc": "Conversation 会话列表",
         "version": {
           "min": "8.0.78.3160.0x28004E10"
         },
@@ -33,6 +32,17 @@
         "name": "是否使用平板登录",
         "version": {
           "min": "8.0.68.3020.0x28004432"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "type": "repairer",
+        "key": "RepairerConfig_MvvmListDebug_Int",
+        "name": "选择联系人MvvmList显示Id",
+        "version": {
+          "min": "8.0.33.2320.0x28002134"
         },
         "ui": {
           "type": "switch"
@@ -73,17 +83,6 @@
               "value": "5"
             }
           ]
-        }
-      },
-      {
-        "type": "repairer",
-        "key": "RepairerConfig_MvvmListDebug_Int",
-        "name": "选择联系人MvvmList显示Id",
-        "version": {
-          "min": "8.0.33.2320.0x28002134"
-        },
-        "ui": {
-          "type": "switch"
         }
       },
       {
