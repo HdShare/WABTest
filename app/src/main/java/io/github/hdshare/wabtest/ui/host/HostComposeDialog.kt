@@ -49,8 +49,15 @@ abstract class HostComposeDialog(
             statusBarColor = android.graphics.Color.TRANSPARENT
             @Suppress("DEPRECATION")
             navigationBarColor = android.graphics.Color.TRANSPARENT
-            if (Build.VERSION.SDK_INT >= 29) isNavigationBarContrastEnforced = false
-            setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) isNavigationBarContrastEnforced = false
+            @Suppress("DEPRECATION")
+            setSoftInputMode(
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING
+                } else {
+                    WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+                },
+            )
         }
     }
 

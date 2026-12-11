@@ -75,7 +75,10 @@ internal fun SettingsPage.rows(
             val keyword = query.trim()
             if (searching && keyword.isEmpty()) return@buildList
             groups.forEachIndexed { groupIndex, group ->
-                val groupMatches = !searching || group.group.contains(
+                val groupMatches = !searching || group.group.key.contains(
+                    keyword,
+                    ignoreCase = true,
+                ) || group.group.name.contains(
                     keyword,
                     ignoreCase = true,
                 )
@@ -85,7 +88,7 @@ internal fun SettingsPage.rows(
                         keyword,
                         ignoreCase = true,
                     ) ||
-                        config.title.contains(
+                        config.name.contains(
                             keyword,
                             ignoreCase = true,
                         ) || config.desc.contains(
@@ -97,7 +100,7 @@ internal fun SettingsPage.rows(
                             config,
                             groupIndex = groupIndex,
                             configIndex = configIndex,
-                            path = group.group,
+                            path = group.group.name,
                         ))
                     }
                 }
@@ -234,8 +237,8 @@ internal class SettingsPageUiState(
 }
 
 internal fun SettingsRow.title(groups: List<TestItem>): String = when (this) {
-    is SettingsRow.Group -> groups[index].group
-    is SettingsRow.Config -> item.title
+    is SettingsRow.Group -> groups[index].group.name
+    is SettingsRow.Config -> item.name
     is SettingsRow.Action -> action.title
 }
 

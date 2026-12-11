@@ -108,7 +108,6 @@ internal fun SettingsContent(
     var confirmEnableAll by rememberSaveable { mutableStateOf(false) }
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
 
-    var wlBlurEnabled by rememberSaveable { mutableStateOf(true) }
     var showProgress by remember(busy) { mutableStateOf(false) }
     LaunchedEffect(busy) {
         if (busy) {
@@ -163,7 +162,7 @@ internal fun SettingsContent(
         val rows = remember(groups, page, query) { page.rows(groups, query) }
         val title = when (page.kind) {
             SettingsPageKind.HOME -> BuildConfig.APP_NAME
-            SettingsPageKind.GROUP -> groups.getOrNull(page.groupIndex)?.group.orEmpty()
+            SettingsPageKind.GROUP -> groups.getOrNull(page.groupIndex)?.group?.name.orEmpty()
             SettingsPageKind.MANUAL -> "手动配置"
             SettingsPageKind.DEBUG -> "调试功能"
             SettingsPageKind.TROUBLESHOOTING -> "故障排查"
@@ -201,11 +200,10 @@ internal fun SettingsContent(
             onRestart = { action(SettingsAction.RESTART) },
             onRetryLoad = onRetryLoad,
         )
-        WLTheme(blurEnabled = wlBlurEnabled) {
+        WLTheme {
             WLSettingsPage(
                 ui = ui,
                 actions = actions,
-                onBlurEnabledChange = { wlBlurEnabled = it },
                 searchState = searchState,
                 listState = listState,
                 modifier = modifier,
@@ -215,7 +213,7 @@ internal fun SettingsContent(
     val editor = editorId?.let { id -> configs.firstOrNull { it.id == id } }
     if (valuesLoaded && editor != null) key(editor.id) {
         WLSettingsInputSheet(
-            title = editor.title.ifBlank { editor.key },
+            title = editor.name.ifBlank { editor.key },
             initialValue = values[editor.id].orEmpty(),
             enabled = !busy,
             onSubmit = { value ->
@@ -229,7 +227,7 @@ internal fun SettingsContent(
     val options = remember(choiceId, choice) { choice?.ui?.options?.map { it.copy() }.orEmpty() }
     SettingsSelectionSheet(
         visible = choiceVisible && valuesLoaded && choice != null,
-        title = choice?.title?.ifBlank { "选择" } ?: "选择",
+        title = choice?.name?.ifBlank { "选择" } ?: "选择",
         options = options.map { it.alias },
         selectedIndex = options.indexOfFirst { it.value == choice?.let { values[it.id] } }.takeIf { it >= 0 },
         enabled = !busy,

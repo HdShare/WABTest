@@ -23,14 +23,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -40,8 +39,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -55,7 +55,6 @@ import io.github.wlui.components.text.WLText
 import io.github.wlui.icon.WLIcons
 import io.github.wlui.icon.basic.Collapse
 import io.github.wlui.theme.WLTheme
-import kotlinx.coroutines.launch
 
 /**
  * Source: wl_half_sheet.dart content 0xa4fa60, toolbar 0xa4fcbc (height64/padding16), small WLButton action 0xa4fefc;
@@ -101,17 +100,12 @@ internal fun WLModal(
     require(maxHeightFraction > 0f && maxHeightFraction <= 1f)
     val contentDensity = LocalDensity.current
     val progress = remember { Animatable(0f) }
-    val scope = rememberCoroutineScope()
     val dismiss by rememberUpdatedState(onDismissRequest)
     val entered by rememberUpdatedState(onEntered)
-    var closing by remember { mutableStateOf(false) }
+    var afterClose by remember { mutableStateOf<(() -> Unit)?>(null) }
+    val closing = afterClose != null
     fun close(action: () -> Unit) {
-        if (closing) return
-        closing = true
-        scope.launch {
-            progress.animateTo(0f, tween((200 * progress.value).toInt(), easing = LinearEasing))
-            action()
-        }
+        if (afterClose == null) afterClose = action
     }
     Dialog(
         onDismissRequest = { close(dismiss) },
@@ -120,28 +114,41 @@ internal fun WLModal(
         // Dialog creates a new platform owner; preserve the caller's density and fontScale.
         CompositionLocalProvider(LocalDensity provides contentDensity) {
             val window = (LocalView.current.parent as? DialogWindowProvider)?.window
+            val focusManager = LocalFocusManager.current
             val keyboard = LocalSoftwareKeyboardController.current
             // A second system dim would multiply the explicitly drawn scrim.
             SideEffect { window?.setDimAmount(0f) }
             DisposableEffect(keyboard) { onDispose { keyboard?.hide() } }
-            LaunchedEffect(progress) {
-                progress.animateTo(1f, tween(250, easing = LinearEasing))
-                if (!closing) entered?.invoke()
+            // Closing cancels pending entrance work, including deferred focus.
+            LaunchedEffect(closing) {
+                val action = afterClose
+                if (action == null) {
+                    progress.animateTo(1f, tween(250, easing = LinearEasing))
+                    if (afterClose == null) entered?.invoke()
+                } else {
+                    focusManager.clearFocus(force = true)
+                    keyboard?.hide()
+                    progress.animateTo(0f, tween((200 * progress.value).toInt(), easing = LinearEasing))
+                    action()
+                }
             }
-            BoxWithConstraints(Modifier.fillMaxSize().imePadding()) {
+            Box(Modifier.fillMaxSize()) {
+                // Keep the barrier in window coordinates; only the sheet layout consumes IME insets.
                 Box(
                     Modifier.fillMaxSize().graphicsLayer { alpha = HalfSheetBarrierCurve.transform(progress.value) }
                         .background(Color.Black.copy(alpha = 0.6f))
                         .clickable(enabled = !closing, indication = null, interactionSource = null) { close(dismiss) },
                 )
-                Column(
-                    modifier = modifier.align(Alignment.BottomCenter).fillMaxWidth().heightIn(max = maxHeight * maxHeightFraction)
-                        .graphicsLayer { translationY = size.height * (1f - HalfSheetSlideCurve.transform(progress.value)) }
-                        .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
-                        .background(WLTheme.colors.surface)
-                        .pointerInput(Unit) { detectTapGestures {} }
-                        .navigationBarsPadding(),
-                ) { content(::close) }
+                BoxWithConstraints(Modifier.fillMaxSize().imePadding()) {
+                    Column(
+                        modifier = modifier.align(Alignment.BottomCenter).fillMaxWidth().heightIn(max = maxHeight * maxHeightFraction)
+                            .graphicsLayer { translationY = size.height * (1f - HalfSheetSlideCurve.transform(progress.value)) }
+                            .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+                            .background(WLTheme.colors.surface)
+                            .pointerInput(Unit) { detectTapGestures {} }
+                            .navigationBarsPadding(),
+                    ) { content(::close) }
+                }
             }
         }
     }

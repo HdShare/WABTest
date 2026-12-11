@@ -66,7 +66,6 @@ internal fun WLSettingsPage(
     actions: SettingsPageActions,
     searchState: TextFieldState,
     listState: LazyListState,
-    onBlurEnabledChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var menuExpanded by remember(ui.page) { mutableStateOf(false) }
@@ -79,7 +78,7 @@ internal fun WLSettingsPage(
         }
     }
     WLScaffold(
-        modifier = modifier.fillMaxSize().imePadding(),
+        modifier = modifier.fillMaxSize(),
         overlay = { WLToastHost(progressToast) },
         topBar = {
             if (ui.page.kind == SettingsPageKind.SEARCH) {
@@ -113,7 +112,7 @@ internal fun WLSettingsPage(
     ) { padding ->
         Box(Modifier.fillMaxSize()) {
             if (ui.page.kind == SettingsPageKind.ABOUT) WLAboutBackground()
-            Column(Modifier.fillMaxSize().consumeWindowInsets(padding)) {
+            Column(Modifier.fillMaxSize().consumeWindowInsets(padding).imePadding()) {
                 if (ui.needsValues && !ui.valuesLoaded) {
                     Column(Modifier.fillMaxWidth().weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                         WLText(text = if (ui.busy) "正在加载配置…" else "配置加载失败")
@@ -178,13 +177,6 @@ internal fun WLSettingsPage(
                                     WLAppActions(listOf(SettingsAction.DEBUG, SettingsAction.TROUBLESHOOTING), ui, actions)
                                     Spacer(Modifier.height(16.dp))
                                     WLSettingsCard {
-                                        WLSwitchRow(
-                                            title = "背景模糊",
-                                            checked = WLTheme.blurEnabled,
-                                            onCheckedChange = onBlurEnabledChange,
-                                            description = "对比顶部与底部玻璃效果，仅本次设置生效",
-                                        )
-                                        WLSettingsDivider()
                                         WLAppRow(SettingsRow.Action(SettingsAction.ABOUT), ui, actions)
                                     }
                                 }
@@ -213,7 +205,7 @@ private fun WLAppRow(row: SettingsRow, ui: SettingsPageUiState, actions: Setting
     val enabled = row.isEnabled(ui.busy, ui.valuesLoaded)
     if (config?.ui?.type == ConfigUiType.SWITCH) {
         WLSwitchRow(
-            title = config.title,
+            title = config.name,
             checked = ui.values[config.id] == config.ui.values.on,
             onCheckedChange = { actions.onValueChanged(config, if (it) config.ui.values.on else config.ui.values.off) },
             description = row.description(),
