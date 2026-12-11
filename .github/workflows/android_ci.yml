@@ -132,7 +132,9 @@ jobs:
         run: |
           apk_modern=$(find artifacts -type f -name '*-modern-*-release.apk' -print -quit)
           apk_legacy=$(find artifacts -type f -name '*-legacy-*-release.apk' -print -quit)
-
+          modern_filename="$(basename -- "$apk_modern" -release.apk).apk"
+          legacy_filename="$(basename -- "$apk_legacy" -release.apk).apk"
+        
           chmod +x tg-bot-api-binary
           ./tg-bot-api-binary  --api-id="${TG_APP_ID}" --api-hash="${TG_APP_HASH}" --local > /dev/null 2>&1 &
 
@@ -141,14 +143,25 @@ jobs:
            --arg author "$COMMIT_AUTHOR" \
            --arg url "$COMMIT_URL" \
            '{blocks:[
-              {type:"document",document:{type:"document",media:"attach://modern"}},
-              {type:"document",document:{type:"document",media:"attach://legacy"}},
+              {
+                type:"document",
+                document:{type:"document",media:"attach://modern"},
+                caption:{text:"Modern · 现代模块"}
+              },
+              {
+                type:"document",
+                document:{type:"document",media:"attach://legacy"},
+                caption:{text:"Legacy · 传统模块"}
+              },
+              {type:"divider"},
               {type:"paragraph",text:"New push to GitHub!"},
               {type:"pre",text:$message},
               {type:"paragraph",text:[
-                "by ",{type:"code",text:$author},
-                "\nSee commit detail ",{type:"url",text:"here",url:$url},
-                "\n\n",{type:"hashtag",text:"#WABTest"}
+                "by ",{type:"code",text:$author},"\n",
+                "See commit detail ",{type:"url",text:"here",url:$url},"\n\n"
+              ]},
+              {type:"footer",text:[
+                {type:"hashtag",text:"#WABTest"}
               ]}
            ]}'
           )
@@ -156,7 +169,7 @@ jobs:
           curl -v "http://127.0.0.1:8081/bot${TG_BOT_TOKEN}/sendRichMessage" \
            -F chat_id="$TG_CHANNEL_ID" \
            -F rich_message="$RICH_MESSAGE" \
-           -F modern="@$apk_modern" \
-           -F legacy="@$apk_legacy"
+           -F "modern=@${apk_modern};filename=${modern_filename}" \
+           -F "legacy=@${apk_legacy};filename=${legacy_filename}"
           
           pkill tg-bot-api
