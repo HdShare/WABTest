@@ -150,8 +150,13 @@ jobs:
               {type:"pre",text:$message},
               {type:"paragraph",text:[
                 "by ",{type:"code",text:$author},"\n",
-                "See commit detail ",{type:"url",text:"here",url:$url},"\n\n"
+                "See commit detail ",{type:"url",text:"here",url:$url}
               ]},
+              {type:"divider"},
+              {type:"buttons",buttons:[
+                {text:"效果预览",url:"https://hdshare.github.io/WABTest/"},
+                {text:"开源仓库",url:"https://github.com/HdShare/WABTest"}
+              ]}
               {type:"divider"},
               {type:"footer",text:[{type:"hashtag",text:"#WABTest"}]}
            ]}'
