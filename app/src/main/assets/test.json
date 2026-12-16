@@ -768,7 +768,7 @@
       },
       {
         "key": "clicfg_chatting_c2c_live_send_v4",
-        "name": "聊天支持发送实况",
+        "name": "聊天支持发送实况 v4",
         "version": {
           "min": "8.0.65.2960.0x28004137"
         },
@@ -820,7 +820,7 @@
       },
       {
         "key": "clicfg_chatting_c2c_live_preview_v2",
-        "name": "聊天支持预览实况",
+        "name": "聊天支持预览实况 v2",
         "version": {
           "min": "8.0.64.2940.0x28004033"
         },
@@ -920,8 +920,28 @@
     },
     "configs": [
       {
+        "key": "clicfg_scan_edge_to_edge",
+        "name": "扫一扫沉浸模式",
+        "version": {
+          "min": "8.0.81.3220.0x28005110"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_repairerconfig_enable_bottom_bar_edge_to_edge_switch_new",
+        "name": "底部 Tab 新版",
+        "version": {
+          "min": "8.0.80.3200.0x28005013"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
         "key": "clicfg_repairerconfig_enable_bottom_bar_edge_to_edge_switch",
-        "name": "底部栏 Edge2Edge",
+        "name": "底部 Tab",
         "version": {
           "min": "8.0.79.3180.0x28004F10",
           "max": "8.0.80.3200.0x28005013"
@@ -935,6 +955,16 @@
         "name": "Edge2Edge",
         "version": {
           "min": "8.0.74.3100.0x28004A10"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_edge2edge_launcherui_frosted_tabbar",
+        "name": "首页 TabBar",
+        "version": {
+          "min": "8.0.63.2920.0x28003F32"
         },
         "ui": {
           "type": "switch"
@@ -1255,7 +1285,7 @@
     "configs": [
       {
         "key": "clicfg_location_share_v2",
-        "name": "位置共享V2",
+        "name": "位置共享 v2",
         "version": {
           "min": "8.0.77.3160.0x28004D32"
         },
@@ -1686,7 +1716,7 @@
       },
       {
         "key": "clicfg_android_flutter_sns_user_page_v3",
-        "name": "朋友圈用户页使用 Flutter",
+        "name": "朋友圈用户页使用 Flutter v3",
         "version": {
           "min": "8.0.78.3180.0x28004E35"
         },
