@@ -2,7 +2,7 @@
 agp = "9.4.1"
 kotlin = "2.5.0"
 devtools-ksp = "2.3.15"
-yukihook-bom = "1.5.1"
+yukihook-bom = "1.5.2"
 
 [libraries]
 libxposed-api = { module = "io.github.libxposed:api", version = "102.0.0" }
@@ -15,7 +15,7 @@ yukihook-extension-kavaref = { module = "com.highcapable.yukihookapi:yukihook-ex
 yukihook-runtime-libxposed = { module = "com.highcapable.yukihookapi:yukihook-runtime-libxposed" }
 yukihook-runtime-xposed82 = { module = "com.highcapable.yukihookapi:yukihook-runtime-xposed82" }
 
-kavaref-bom = { module = "com.highcapable.kavaref:kavaref-bom", version = "1.1.1" }
+kavaref-bom = { module = "com.highcapable.kavaref:kavaref-bom", version = "1.2.0" }
 kavaref-android = { module = "com.highcapable.kavaref:kavaref-android" }
 kavaref-core = { module = "com.highcapable.kavaref:kavaref-core" }
 kavaref-extension = { module = "com.highcapable.kavaref:kavaref-extension" }
