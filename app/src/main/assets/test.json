@@ -18,7 +18,7 @@
       },
       {
         "key": "clicfg_conv_recycler_view",
-        "name": "会话列表 使用 RecyclerView",
+        "name": "会话列表使用 RecyclerView",
         "version": {
           "min": "8.0.78.3160.0x28004E10"
         },
@@ -29,7 +29,7 @@
       {
         "type": "repairer",
         "key": "RepairerConfig_AssistInTablet_Int",
-        "name": "是否使用平板登录",
+        "name": "使用平板登录",
         "version": {
           "min": "8.0.68.3020.0x28004432"
         },
@@ -40,7 +40,7 @@
       {
         "type": "repairer",
         "key": "RepairerConfig_MvvmListDebug_Int",
-        "name": "选择联系人MvvmList显示Id",
+        "name": "「选择联系人」列表显示 Id",
         "version": {
           "min": "8.0.33.2320.0x28002134"
         },
@@ -88,7 +88,7 @@
       {
         "type": "repairer",
         "key": "RepairerConfig_GlobalContactInfo_Int",
-        "name": "ContactInfo复制",
+        "name": "联系人长按「Debug」菜单",
         "ui": {
           "type": "switch"
         }
@@ -96,7 +96,7 @@
       {
         "type": "repairer",
         "key": "RepairerConfig_GlobalToastActivityName_Int",
-        "name": "查看Activity的类名",
+        "name": "提示 Activity 的类名",
         "ui": {
           "type": "switch"
         }
@@ -111,7 +111,7 @@
     "configs": [
       {
         "key": "clicfg_android_image_gallery_ai_process_entrance",
-        "name": "图片查看器「AI 处理」入口",
+        "name": "图片查看器「AI处理」入口",
         "version": {
           "min": "8.0.77.3160.0x28004D30"
         },
@@ -121,7 +121,7 @@
       },
       {
         "key": "clicfg_android_image_gallery_ai_watermark_suggestion",
-        "name": "图片查看器 AI 处理「添加水印」建议",
+        "name": "图片查看器「AI处理」-「添加水印」建议",
         "version": {
           "min": "8.0.77.3160.0x28004D30"
         },
@@ -177,7 +177,7 @@
     "configs": [
       {
         "key": "clicfg_chatting_media_group_collapse_tongue",
-        "name": "聊天合集悬浮收起",
+        "name": "聊天合集悬浮「收起」",
         "version": {
           "min": "8.0.81.3220.0x28005110"
         },
@@ -187,7 +187,7 @@
       },
       {
         "key": "clicfg_image_edit_add_to_emoticon_android",
-        "name": "图片编辑后添加到表情",
+        "name": "图片编辑后「添加到表情」",
         "version": {
           "min": "8.0.81.3220.0x28005110"
         },
@@ -362,7 +362,7 @@
       },
       {
         "key": "clicfg_c2c_sight_take_photo_ask_xiaowei",
-        "name": "图片编辑页「AI 处理」入口",
+        "name": "图片编辑页「AI处理」入口",
         "version": {
           "min": "8.0.77.3160.0x28004D35"
         },
@@ -372,7 +372,7 @@
       },
       {
         "key": "clicfg_c2c_sight_take_photo_ask_xiaowei_for_xiaowei",
-        "name": "图片编辑页「AI 处理」（小微用户）",
+        "name": "图片编辑页「AI处理」(小微用户)",
         "version": {
           "min": "8.0.77.3160.0x28004D35"
         },
@@ -392,7 +392,7 @@
       },
       {
         "key": "clicfg_local_media_picker_chatting_opt",
-        "name": "半屏相册 - 提高发图效率和选图体验",
+        "name": "半屏相册",
         "version": {
           "min": "8.0.77.3160.0x28004D35"
         },
@@ -412,7 +412,7 @@
       },
       {
         "key": "clicfg_emoticon_search_xiaowei_android_for_xiaowei",
-        "name": "表情搜索面板「AI 找表情」（小微用户）",
+        "name": "表情搜索面板「AI找表情」(小微用户)",
         "version": {
           "min": "8.0.77.3160.0x28004D32"
         },
@@ -432,7 +432,7 @@
       },
       {
         "key": "clicfg_xiaowei_summary_file_for_xw_and",
-        "name": "文件消息支持「小微总结」（小微用户）",
+        "name": "文件消息支持「小微总结」(小微用户)",
         "version": {
           "min": "8.0.77.3160.0x28004D30",
           "max": "8.0.80.3200.0x28005010"
@@ -453,7 +453,7 @@
       },
       {
         "key": "clicfg_xiaowei_summary_url_for_xw_and",
-        "name": "文章消息支持「小微总结」（小微用户）",
+        "name": "文章消息支持「小微总结」(小微用户)",
         "version": {
           "min": "8.0.77.3160.0x28004D30"
         },
@@ -473,7 +473,7 @@
       },
       {
         "key": "clicfg_emoticon_search_xiaowei_android",
-        "name": "表情搜索面板「AI 找表情」总开关",
+        "name": "表情搜索面板「AI找表情」总开关",
         "version": {
           "min": "8.0.77.3141.0x28004D1B"
         },
@@ -595,7 +595,7 @@
       },
       {
         "key": "clicfg_markdown_preview_enable",
-        "name": "Markdown消息双击预览",
+        "name": "Markdown 消息双击预览",
         "version": {
           "min": "8.0.74.3100.0x28004A10"
         },
@@ -636,7 +636,7 @@
       },
       {
         "key": "clicfg_translation_speech",
-        "name": "启用译文朗读",
+        "name": "译文「朗读」",
         "version": {
           "min": "8.0.70.3060.0x28004633"
         },
@@ -778,7 +778,7 @@
       },
       {
         "key": "clicfg_file_src_btn",
-        "name": "「查看包含该图片/视频/文件的聊天」菜单入口",
+        "name": "「查看包含该图片/视频/文件的聊天」菜单",
         "version": {
           "min": "8.0.65.2960.0x28004137"
         },
@@ -893,7 +893,7 @@
       },
       {
         "key": "clicfg_message_box_session_top_enable",
-        "name": "折叠的聊天 支持在列表中置顶",
+        "name": "「折叠的聊天」支持在列表中置顶",
         "version": {
           "min": "8.0.79.3180.0x28004F10"
         },
@@ -980,7 +980,7 @@
     "configs": [
       {
         "key": "clicfg_android_f2f_qrcode_forward_to_chat",
-        "name": "收款二维码转发到聊天",
+        "name": "收款二维码「转发到聊天」",
         "version": {
           "min": "8.0.81.3220.0x28005110"
         },
@@ -1057,7 +1057,7 @@
     "configs": [
       {
         "key": "clicfg_enable_localfile_preview_support_exts",
-        "name": "html 本地文件支持预览",
+        "name": "Html 本地文件支持预览",
         "version": {
           "min": "8.0.77.3141.0x28004D10"
         },
@@ -1071,7 +1071,7 @@
       },
       {
         "key": "clicfg_local_markdown_file_preview_enable",
-        "name": "markdown 文件支持预览",
+        "name": "Markdown 文件支持预览",
         "version": {
           "min": "8.0.71.3080.0x28004733"
         },
@@ -1148,7 +1148,7 @@
     "configs": [
       {
         "key": "clicfg_forward_to_clawbot_contact",
-        "name": "转发聊天记录 到 WeClawBot 走 ZIP文件",
+        "name": "「转发聊天记录」到「WeClawBot」走 ZIP 文件",
         "version": {
           "min": "8.0.77.3141.0x28004D10"
         },
@@ -1158,7 +1158,7 @@
       },
       {
         "key": "clicfg_forward_to_yuanbao_contact",
-        "name": "转发聊天记录 到 元宝 走 ZIP文件",
+        "name": "「转发聊天记录」到「元宝」走 ZIP 文件",
         "version": {
           "min": "8.0.77.3141.0x28004D10"
         },
@@ -1168,7 +1168,7 @@
       },
       {
         "key": "clicfg_forward_to_yuanbao_contact_per_msg_text",
-        "name": "逐条转发聊天记录 带上昵称及时间",
+        "name": "「逐条转发聊天记录」带上昵称及时间",
         "version": {
           "min": "8.0.77.3141.0x28004D10"
         },
@@ -1226,7 +1226,7 @@
       },
       {
         "key": "clicfg_batch_label_enable",
-        "name": "未设置标签的朋友 显示 批量设置 菜单",
+        "name": "「未设置标签的朋友」显示「批量设置」菜单",
         "version": {
           "min": "8.0.70.3060.0x28004633",
           "max": "8.0.80.3200.0x28005010"
@@ -1245,7 +1245,7 @@
     "configs": [
       {
         "key": "clicfg_settings_hearing_aid_android",
-        "name": "新设置页「声音清晰度增强」入口",
+        "name": "设置页「声音清晰度增强」入口",
         "version": {
           "min": "8.0.79.3180.0x28004F10"
         },
@@ -1303,7 +1303,7 @@
     "configs": [
       {
         "key": "clicfg_login_passkey_entry_android",
-        "name": "通行密钥设置入口",
+        "name": "设置页「通行密钥」入口",
         "version": {
           "min": "8.0.81.3220.0x28005110"
         },
@@ -1313,7 +1313,7 @@
       },
       {
         "key": "clicfg_setting_google_account_entry_enable",
-        "name": "设置页 Google 账号绑定入口",
+        "name": "设置页「通过 Google 登录」入口",
         "version": {
           "min": "8.0.81.3220.0x28005110"
         },
@@ -1397,7 +1397,7 @@
     "configs": [
       {
         "key": "clicfg_star_friend_notification_switch",
-        "name": "星标朋友消息通知",
+        "name": "设置页「消息通知」配置「星标朋友」",
         "version": {
           "min": "8.0.81.3220.0x28005110"
         },
@@ -1407,7 +1407,7 @@
       },
       {
         "key": "clicfg_notification_avatar_switch",
-        "name": "通知显示内容 - 显示头像",
+        "name": "通知显示内容「显示头像」",
         "version": {
           "min": "8.0.67.2980.0x28004310"
         },
@@ -1425,7 +1425,7 @@
     "configs": [
       {
         "key": "clicfg_chatroom_join_info",
-        "name": "群资料页显示进群方式和进群时间",
+        "name": "群资料页显示「进群方式」和「进群时间」",
         "version": {
           "min": "8.0.77.3160.0x28004D33"
         },
@@ -1540,7 +1540,7 @@
     "configs": [
       {
         "key": "clicfg_screenshot_ask_xiaowei_android_config",
-        "name": "截图问小微「AI处理」入口",
+        "name": "「AI处理」入口",
         "version": {
           "min": "8.0.80.3200.0x28005012"
         },
@@ -1550,7 +1550,7 @@
       },
       {
         "key": "clicfg_screenshot_share_service",
-        "name": "转发截图入口",
+        "name": "「转发截图」入口",
         "version": {
           "min": "8.0.63.2920.0x28003F32",
           "max": "8.0.72.3100.0x28004833"
@@ -1589,7 +1589,7 @@
       },
       {
         "key": "clicfg_fts_search_voice_input_xiaowei_android",
-        "name": "本地搜索问小微语音按钮",
+        "name": "本地搜索「问小微」语音按钮",
         "version": {
           "min": "8.0.78.3180.0x28004E32"
         },
@@ -1606,8 +1606,18 @@
     },
     "configs": [
       {
+        "key": "clicfg_android_sns_native_publish_dictation",
+        "name": "朋友圈发表页语音输入",
+        "version": {
+          "min": "8.0.81.3240.0x28005133"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
         "key": "clicfg_moments_like_icon_new_style_enabled_2026",
-        "name": "朋友圈点赞icon新样式开关",
+        "name": "朋友圈点赞图标新样式",
         "version": {
           "min": "8.0.80.3220.0x2800503E"
         },
@@ -1726,7 +1736,7 @@
       },
       {
         "key": "clicfg_sns_ask_xiaowei_browse_android_for_xiaowei",
-        "name": "朋友圈浏览页「AI 点评」（小微用户）",
+        "name": "朋友圈浏览页「AI点评」(小微用户)",
         "version": {
           "min": "8.0.77.3160.0x28004D32"
         },
@@ -1736,7 +1746,7 @@
       },
       {
         "key": "clicfg_sns_ask_xiaowei_post_android_for_xiaowei",
-        "name": "朋友圈发表页「AI 帮写」（小微用户）",
+        "name": "朋友圈发表页「AI帮写」(小微用户)",
         "version": {
           "min": "8.0.77.3160.0x28004D32"
         },
@@ -1746,7 +1756,7 @@
       },
       {
         "key": "clicfg_android_moments_private_publish",
-        "name": "朋友圈个人页私密发表",
+        "name": "朋友圈个人页「私密发表」",
         "version": {
           "min": "8.0.77.3141.0x28004D1B"
         },
@@ -1767,7 +1777,7 @@
       },
       {
         "key": "clicfg_sns_ask_xiaowei_browse_android",
-        "name": "朋友圈浏览页「AI 点评」入口",
+        "name": "朋友圈浏览页「AI点评」入口",
         "version": {
           "min": "8.0.77.3141.0x28004D1B"
         },
@@ -1811,7 +1821,7 @@
       },
       {
         "key": "clicfg_sns_ask_xiaowei_post_android",
-        "name": "朋友圈发表页「AI 帮写」入口",
+        "name": "朋友圈发表页「AI帮写」入口",
         "version": {
           "min": "8.0.77.3141.0x28004D10"
         },
@@ -1975,7 +1985,7 @@
       },
       {
         "key": "clicfg_android_show_weclaw_bot_forward_entrance",
-        "name": "转到其他应用 显示 WeClawBot 入口",
+        "name": "「转到其他应用」显示「WeClawBot」入口",
         "version": {
           "min": "8.0.72.3100.0x28004833"
         },
