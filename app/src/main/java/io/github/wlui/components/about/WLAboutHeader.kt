@@ -33,7 +33,7 @@ fun WLAboutHeader(
         WLText(
             text = version,
             modifier = Modifier.padding(top = 16.dp),
-            color = WLTheme.colors.hint,
+            color = WLTheme.colors.supportingText,
             style = WLTheme.typography.sheetOption,
         )
     }

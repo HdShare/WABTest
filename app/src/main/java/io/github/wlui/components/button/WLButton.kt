@@ -22,7 +22,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -44,7 +43,7 @@ import io.github.wlui.theme.WLTheme
  * AnimatedContainer at 0x9c1a44 uses 100 ms (pp:0x6f90), with its linear default.
  * Half-sheet action 0xa4fefc explicitly selects small.
  * Large is the Compose API default.
- * Literal colors are preserved across system themes, matching these Dart branches.
+ * Light colors retain the recovered Dart branches; dark colors use the semantic palette.
  */
 @Composable
 fun WLButton(
@@ -57,24 +56,25 @@ fun WLButton(
     loading: Boolean = false,
     block: Boolean = false,
 ) {
+    val colors = WLTheme.colors
     val actualType = if (enabled) type else WLButtonType.Disabled
     val clickable = actualType != WLButtonType.Disabled && !loading
     val interactions = remember { MutableInteractionSource() }
     val pressed by interactions.collectIsPressedAsState()
     val background by animateColorAsState(
         targetValue = when (actualType) {
-            WLButtonType.Primary -> if (pressed && clickable) Color(0xFF06AE56) else Color(0xFF07C160)
-            WLButtonType.Secondary -> if (pressed && clickable) Color(0x1A000000) else Color(0x0D000000)
-            WLButtonType.Disabled -> Color(0x0D000000)
+            WLButtonType.Primary -> if (pressed && clickable) colors.brandPressed else colors.brand
+            WLButtonType.Secondary -> if (pressed && clickable) colors.neutralPressed else colors.neutralFill
+            WLButtonType.Disabled -> colors.neutralFill
         },
         animationSpec = tween(100, easing = LinearEasing),
         label = "WLButton background",
     )
-    // 0x9c1fa0: primary white; secondary black 90%; disabled black 30%.
+    // 0x9c1fa0 supplies the light foregrounds; the dark palette maps the same roles.
     val foreground = when (actualType) {
-        WLButtonType.Primary -> Color.White
-        WLButtonType.Secondary -> Color(0xE5000000)
-        WLButtonType.Disabled -> Color(0x4D000000)
+        WLButtonType.Primary -> colors.onBrand
+        WLButtonType.Secondary -> colors.text
+        WLButtonType.Disabled -> colors.hint
     }
     Row(
         modifier = modifier.then(if (block) Modifier.fillMaxWidth() else Modifier)

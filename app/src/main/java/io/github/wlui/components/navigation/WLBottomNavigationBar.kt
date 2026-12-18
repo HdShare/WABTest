@@ -33,7 +33,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.graphics.graphicsLayer
@@ -86,11 +85,11 @@ fun WLBottomNavigationBar(
     WLGlass(
         shape = CircleShape,
         modifier = modifier.height(height).width(segmentWidth * items.size + 8.dp),
-        borderColor = Color.White,
+        borderColor = colors.glassBorder,
         borderWidth = if (dark) 0.dp else 1.dp,
         shadow = Shadow(
             radius = if (dark) 10.dp else 20.dp,
-            color = Color.Black.copy(alpha = if (dark) 0.03f else 0.08f),
+            color = colors.floatingShadow,
             offset = DpOffset(0.dp, 4.dp),
         ),
     ) {

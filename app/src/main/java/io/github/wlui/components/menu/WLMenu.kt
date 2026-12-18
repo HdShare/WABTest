@@ -55,6 +55,7 @@ fun WLMenu(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     if (!expanded) return
+    val colors = WLTheme.colors
     val gap = with(LocalDensity.current) { 8.dp.roundToPx() }
     val position = remember(gap) { WLMenuPositionProvider(gap) }
     val shape = RoundedCornerShape(16.dp)
@@ -67,8 +68,8 @@ fun WLMenu(
             modifier.width(IntrinsicSize.Max)
                 .dropShadow(shape, Shadow(radius = 20.dp, color = Color.Black.copy(alpha = 0.08f), offset = DpOffset(0.dp, 4.dp)))
                 .clip(shape)
-                .background(Color.White)
-                .border(0.5.dp, Color(0x1A000000), shape)
+                .background(colors.surface)
+                .border(0.5.dp, colors.divider, shape)
                 // Move the original 10-unit hit padding into the row without changing visual bounds.
                 .padding(horizontal = 16.dp, vertical = 12.dp - MenuHitExpansion),
             content = content,
@@ -84,6 +85,7 @@ fun WLMenuItem(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    val colors = WLTheme.colors
     Row(
         modifier.fillMaxWidth().clickable(
             enabled = enabled,
@@ -95,10 +97,10 @@ fun WLMenuItem(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        WLIcon(imageVector = imageVector, contentDescription = null, modifier = Modifier.size(24.dp), tint = Color.Black)
+        WLIcon(imageVector = imageVector, contentDescription = null, modifier = Modifier.size(24.dp), tint = colors.strongIcon)
         WLText(
             text = text,
-            color = Color(0xE6000000),
+            color = colors.strongText,
             style = WLTheme.typography.body.copy(fontSize = 15.sp, fontWeight = FontWeight.Normal, lineHeight = TextUnit.Unspecified),
             maxLines = 1,
         )

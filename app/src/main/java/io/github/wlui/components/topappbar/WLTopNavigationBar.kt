@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.wlui.components.text.WLText
@@ -57,7 +56,7 @@ fun WLTopNavigationBar(
                     if (onBack != null) {
                         WLNavigationButton(
                             imageVector = WLIcons.Basic.ArrowLeft,
-                            tint = if (WLTheme.isDark) Color.White.copy(alpha = 0.8f) else Color(0xE5000000),
+                            tint = WLTheme.colors.text,
                             contentDescription = backContentDescription,
                             onClick = onBack,
                         )
@@ -76,7 +75,7 @@ fun WLTopNavigationBar(
                 if (onBack != null) {
                     WLNavigationButton(
                         imageVector = WLIcons.Basic.ArrowLeft,
-                        tint = if (WLTheme.isDark) Color.White.copy(alpha = 0.8f) else Color(0xE5000000),
+                        tint = WLTheme.colors.text,
                         contentDescription = backContentDescription,
                         onClick = onBack,
                         modifier = Modifier.align(Alignment.CenterStart),

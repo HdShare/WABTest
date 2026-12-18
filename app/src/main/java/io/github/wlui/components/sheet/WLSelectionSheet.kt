@@ -79,7 +79,7 @@ fun WLSelectionSheet(
                             )
                         }
                     }
-                    Box(Modifier.fillMaxWidth().height(0.5.dp).background(WLTheme.colors.text.copy(alpha = 0.05f)))
+                    Box(Modifier.fillMaxWidth().height(0.5.dp).background(WLTheme.colors.subtleDivider))
                 }
             }
         }

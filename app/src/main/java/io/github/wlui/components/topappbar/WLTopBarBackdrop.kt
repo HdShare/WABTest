@@ -45,8 +45,8 @@ internal fun WLTopBarBackdrop(appearance: WLTopBarAppearance, modifier: Modifier
     val topInset = WindowInsets.safeDrawing.getTop(density).toFloat()
     val extension = with(density) { 25.dp.roundToPx() }
     val dark = WLTheme.isDark
-    val tint = if (dark) Color(0x99222222) else WLTheme.colors.topBarBlurTint
-    val fadingTint = if (dark) Color.Black.copy(alpha = 0.2f) else WLTheme.colors.background
+    val tint = WLTheme.colors.topBarBlurTint
+    val fadingTint = WLTheme.colors.topBarFadeTint
     val uniform = appearance == WLTopBarAppearance.Blur
     Box(modifier.clipToBounds()) {
         if (WLTheme.blurEnabled && backdrop != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && (uniform || !dark)) {

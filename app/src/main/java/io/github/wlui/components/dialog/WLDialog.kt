@@ -46,6 +46,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
@@ -73,6 +74,8 @@ fun WLDialog(
     title: String? = null,
 ) {
     require(actions.isNotEmpty())
+    val colors = WLTheme.colors
+    val dark = WLTheme.isDark
     val contentDensity = LocalDensity.current
     val progress = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
@@ -93,7 +96,15 @@ fun WLDialog(
         // Dialog creates a new platform owner; preserve the caller's density and fontScale.
         CompositionLocalProvider(LocalDensity provides contentDensity) {
             val window = (LocalView.current.parent as? DialogWindowProvider)?.window
-            SideEffect { window?.setDimAmount(0f) }
+            SideEffect {
+                window?.let {
+                    it.setDimAmount(0f)
+                    WindowCompat.getInsetsController(it, it.decorView).apply {
+                        isAppearanceLightStatusBars = !dark
+                        isAppearanceLightNavigationBars = !dark
+                    }
+                }
+            }
             LaunchedEffect(Unit) { progress.animateTo(1f, tween(200, easing = LinearEasing)) }
             Box(Modifier.fillMaxSize()) {
                 Box(Modifier.fillMaxSize().graphicsLayer { alpha = WLDialogFade.transform(progress.value) }
@@ -102,25 +113,25 @@ fun WLDialog(
                 Column(
                     modifier = modifier.align(Alignment.Center).safeDrawingPadding().widthIn(max = 320.dp).fillMaxWidth()
                         .graphicsLayer { alpha = WLDialogFade.transform(progress.value) }
-                        .clip(RoundedCornerShape(16.dp)).background(Color.White)
+                        .clip(RoundedCornerShape(16.dp)).background(colors.surface)
                         .pointerInput(Unit) { detectTapGestures {} },
                 ) {
                     Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         val style = WLTheme.typography.body.copy(fontSize = 17.sp, lineHeight = 23.8.sp, textAlign = TextAlign.Center)
                         if (title != null) {
-                            WLText(text = title, color = Color(0xE5000000), style = style.copy(fontWeight = FontWeight.Medium))
+                            WLText(text = title, color = colors.text, style = style.copy(fontWeight = FontWeight.Medium))
                             if (message.isNotEmpty()) Spacer(Modifier.height(16.dp))
                         }
                         if (message.isNotEmpty()) WLText(
                             text = message,
-                            color = if (title != null) Color(0x8C000000) else Color(0xE5000000),
+                            color = if (title != null) colors.description else colors.text,
                             style = style.copy(fontWeight = if (title != null) FontWeight.Normal else FontWeight.Medium),
                         )
                     }
-                    Box(Modifier.fillMaxWidth().height(0.5.dp).background(Color(0x1A000000)))
+                    Box(Modifier.fillMaxWidth().height(0.5.dp).background(colors.divider))
                     Row(Modifier.fillMaxWidth().height(64.dp)) {
                         actions.forEachIndexed { index, action ->
-                            if (index > 0) Box(Modifier.width(0.5.dp).height(64.dp).background(Color(0x1A000000)))
+                            if (index > 0) Box(Modifier.width(0.5.dp).height(64.dp).background(colors.divider))
                             WLDialogActionButton(action, enabled = !closing && action.enabled, modifier = Modifier.weight(1f)) { close(action.onClick) }
                         }
                     }
@@ -151,14 +162,15 @@ fun WLDialog(
 
 @Composable
 private fun WLDialogActionButton(action: WLDialogAction, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val colors = WLTheme.colors
     val interactions = remember { MutableInteractionSource() }
     val pressed by interactions.collectIsPressedAsState()
-    Box(modifier.height(64.dp).background(if (pressed && enabled) Color(0x1A000000) else Color.Transparent)
+    Box(modifier.height(64.dp).background(if (pressed && enabled) colors.neutralPressed else Color.Transparent)
         .clickable(enabled = enabled, role = Role.Button, interactionSource = interactions, indication = null, onClick = onClick)
         .padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
         WLText(
             text = action.text,
-            color = if (action.style == WLDialogActionStyle.Primary) Color(0xFF576B95) else Color(0xE5000000),
+            color = if (action.style == WLDialogActionStyle.Primary) colors.link else colors.text,
             style = WLTheme.typography.title.copy(fontSize = 17.sp, lineHeight = 23.8.sp),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

@@ -46,20 +46,22 @@ fun WLNavigationInput(
     clearContentDescription: String = "清空",
     onSearch: (() -> Unit)? = null,
 ) {
-    // The APK uses literal light colors for this input, independent of the page theme.
+    val colors = WLTheme.colors
+    val dark = WLTheme.isDark
+    // Retain recovered light glass; the dark field is an opaque, resource-backed adaptation.
     WLGlass(
         shape = RoundedCornerShape(24.dp),
         modifier = modifier.fillMaxWidth().height(48.dp),
-        color = Color.White.copy(alpha = 0.8f),
-        borderColor = Color.White,
-        borderWidth = 1.dp,
+        color = colors.glassField,
+        borderColor = colors.glassBorder,
+        borderWidth = if (dark) 0.dp else 1.dp,
         shadow = Shadow(radius = 20.dp, color = Color(0x14000000), offset = DpOffset(0.dp, 4.dp)),
     ) {
         BasicTextField(
             state = state,
             modifier = Modifier.fillMaxWidth().align(Alignment.Center).padding(horizontal = 16.dp),
-            textStyle = WLTheme.typography.body.copy(color = Color(0xE5000000), fontSize = 15.sp, lineHeight = 22.sp),
-            cursorBrush = SolidColor(Color(0xFF07C160)),
+            textStyle = WLTheme.typography.body.copy(color = colors.text, fontSize = 15.sp, lineHeight = 22.sp),
+            cursorBrush = SolidColor(colors.brand),
             lineLimits = TextFieldLineLimits.SingleLine,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             onKeyboardAction = onSearch?.let { action -> { action() } },
@@ -69,13 +71,13 @@ fun WLNavigationInput(
                         imageVector = WLIcons.Basic.Search,
                         contentDescription = null,
                         modifier = Modifier.size(20.dp),
-                        tint = Color(0x8C000000),
+                        tint = colors.description,
                     )
                     Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                         if (state.text.isEmpty()) {
                             WLText(
                                 text = placeholder,
-                                color = Color(0x8C000000),
+                                color = colors.description,
                                 style = WLTheme.typography.body,
                                 maxLines = 1,
                             )
@@ -92,7 +94,7 @@ fun WLNavigationInput(
                                 interactionSource = null,
                                 onClick = state::clearText,
                             ),
-                            tint = Color(0x33000000),
+                            tint = colors.secondaryIcon,
                         )
                     }
                 }

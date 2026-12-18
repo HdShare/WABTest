@@ -31,6 +31,7 @@ fun WLNavigationButton(
     enabled: Boolean = true,
     tint: Color = Color.Unspecified,
 ) {
+    val colors = WLTheme.colors
     val dark = WLTheme.isDark
     WLGlass(
         shape = CircleShape,
@@ -41,8 +42,8 @@ fun WLNavigationButton(
             interactionSource = null,
             onClick = onClick,
         ),
-        color = (if (dark) Color(0xFF222222) else Color.White).copy(alpha = 0.6f),
-        borderColor = Color.White,
+        color = colors.glassControl,
+        borderColor = colors.glassBorder,
         borderWidth = if (dark) 0.dp else 1.dp,
         shadow = Shadow(radius = 20.dp, color = Color(0x14000000), offset = DpOffset(0.dp, 4.dp)),
     ) {
@@ -50,7 +51,7 @@ fun WLNavigationButton(
             imageVector = imageVector,
             contentDescription = contentDescription,
             modifier = Modifier.align(Alignment.Center).size(24.dp),
-            tint = tint.takeOrElse { if (dark) Color.White else Color.Black },
+            tint = tint.takeOrElse { colors.onGlassControl },
         )
     }
 }

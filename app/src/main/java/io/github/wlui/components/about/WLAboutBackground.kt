@@ -12,18 +12,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import io.github.wlui.theme.WLTheme
 
 @Composable
 fun WLAboutBackground(modifier: Modifier = Modifier) {
     val start = WLTheme.colors.aboutGradientStart
+    val end = WLTheme.colors.aboutGradientEnd
     Canvas(modifier.fillMaxSize()) {
         // AspectRatio(1.0526315789), begin Alignment(0, -0.689), end Alignment(0, 0.763).
         val height = size.width * 0.95f
         drawRect(
             brush = Brush.verticalGradient(
-                colors = listOf(start, Color.White.copy(alpha = 0f)),
+                colors = listOf(start, end),
                 startY = height * 0.1555f,
                 endY = height * 0.8815f,
             ),

@@ -45,6 +45,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
@@ -98,6 +99,7 @@ internal fun WLModal(
     content: @Composable ColumnScope.(close: (afterClose: () -> Unit) -> Unit) -> Unit,
 ) {
     require(maxHeightFraction > 0f && maxHeightFraction <= 1f)
+    val dark = WLTheme.isDark
     val contentDensity = LocalDensity.current
     val progress = remember { Animatable(0f) }
     val dismiss by rememberUpdatedState(onDismissRequest)
@@ -117,7 +119,15 @@ internal fun WLModal(
             val focusManager = LocalFocusManager.current
             val keyboard = LocalSoftwareKeyboardController.current
             // A second system dim would multiply the explicitly drawn scrim.
-            SideEffect { window?.setDimAmount(0f) }
+            SideEffect {
+                window?.let {
+                    it.setDimAmount(0f)
+                    WindowCompat.getInsetsController(it, it.decorView).apply {
+                        isAppearanceLightStatusBars = !dark
+                        isAppearanceLightNavigationBars = !dark
+                    }
+                }
+            }
             DisposableEffect(keyboard) { onDispose { keyboard?.hide() } }
             // Closing cancels pending entrance work, including deferred focus.
             LaunchedEffect(closing) {

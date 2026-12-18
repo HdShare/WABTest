@@ -1,12 +1,13 @@
 /*
  * Compose provider adapter.
- * Defaults expose verified literal settings colors from the reference sample;
- *   darkTheme selects only independently verified navigation branches.
- * Custom palettes are caller extensions.
+ * Defaults follow the system appearance and select the matching semantic palette.
+ * Light values retain recovered literals; dark role assignments are documented adaptations.
+ * Explicit appearance and palette overrides remain caller-controlled.
  * Blur capability remains controlled and inherited; system fontScale is preserved by app density scopes.
  */
 package io.github.wlui.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.runtime.Composable
@@ -20,10 +21,8 @@ private val LocalTypography = staticCompositionLocalOf { WLTypographyDefaults.De
 
 @Composable
 fun WLTheme(
-    // Only the light settings palette is verified; dark navigation is an explicit opt-in.
-    darkTheme: Boolean = false,
-    // Settings literals have no verified dark counterpart; do not invent a second palette.
-    colors: WLColors = WLColorDefaults.Light,
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    colors: WLColors = if (darkTheme) WLColorDefaults.Dark else WLColorDefaults.Light,
     typography: WLTypography = WLTypographyDefaults.Default,
     // Nested themes inherit the surrounding effect preference unless explicitly overridden.
     blurEnabled: Boolean = LocalBlurEnabled.current,

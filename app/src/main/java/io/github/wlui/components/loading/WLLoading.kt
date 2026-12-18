@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.github.wlui.theme.WLTheme
 
 /**
  * Source: reference sample, wl_loading.dart, library pan, cid 4727/5347.
@@ -35,7 +36,7 @@ import androidx.compose.ui.unit.dp
 fun WLLoading(
     modifier: Modifier = Modifier,
     size: Dp = 20.dp,
-    color: Color = Color(0xE5000000),
+    color: Color = WLTheme.colors.text,
 ) {
     require(size > 0.dp)
     val transition = rememberInfiniteTransition(label = "WLLoading")
