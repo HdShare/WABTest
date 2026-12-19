@@ -1,6 +1,24 @@
 [
   {
     "group": {
+      "key": "AppBrand",
+      "name": "小程序"
+    },
+    "configs": [
+      {
+        "key": "clicfg_android_wxa_ai_agent_entrance",
+        "name": "小程序 AI 智能体悬浮入口",
+        "version": {
+          "min": "8.0.81.3240.0x28005135"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      }
+    ]
+  },
+  {
+    "group": {
       "key": "Dev",
       "name": "开发"
     },
@@ -106,7 +124,7 @@
   {
     "group": {
       "key": "ChatBot",
-      "name": "ChatBot"
+      "name": "小微"
     },
     "configs": [
       {
@@ -916,7 +934,7 @@
   {
     "group": {
       "key": "Edge2Edge",
-      "name": "Edge2Edge 配置"
+      "name": "沉浸模式"
     },
     "configs": [
       {
@@ -1007,6 +1025,16 @@
       "name": "收藏"
     },
     "configs": [
+      {
+        "key": "clicfg_fav_mp_author_index_enabled_android",
+        "name": "收藏搜索文章作者名",
+        "version": {
+          "min": "8.0.81.3240.0x28005135"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
       {
         "key": "clicfg_fav_chat_multi_select_enable",
         "name": "聊天页收藏多选",
@@ -1568,6 +1596,16 @@
     },
     "configs": [
       {
+        "key": "clicfg_fts_taskbar_search_bar_new_style_android",
+        "name": "下拉小程序搜索栏新样式",
+        "version": {
+          "min": "8.0.81.3240.0x28005135"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
         "key": "clicfg_search_chat_room_management_open_switch",
         "name": "搜索更多群聊管理入口",
         "version": {
@@ -1932,7 +1970,7 @@
   {
     "group": {
       "key": "WebView",
-      "name": "WebView"
+      "name": "网页"
     },
     "configs": [
       {
@@ -1950,7 +1988,7 @@
   {
     "group": {
       "key": "WeClawBot",
-      "name": "WeClawBot"
+      "name": "智能体"
     },
     "configs": [
       {
