@@ -1,6 +1,34 @@
 [
   {
     "group": {
+      "key": "Debug",
+      "name": "调试"
+    },
+    "configs": [
+      {
+        "key": "clicfg_android_werun_like_cancel",
+        "name": "微信运动点赞撤销",
+        "version": {
+          "min": "8.0.82.3240.0x28005210"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_voice_edit_fullscreen_enable",
+        "name": "语音编辑全屏",
+        "version": {
+          "min": "8.0.82.3240.0x28005210"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      }
+    ]
+  },
+  {
+    "group": {
       "key": "AppBrand",
       "name": "小程序"
     },
@@ -1026,6 +1054,26 @@
     },
     "configs": [
       {
+        "key": "clicfg_android_fav_muti_type_filter_enable",
+        "name": "收藏多类型筛选",
+        "version": {
+          "min": "8.0.82.3240.0x28005210"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_fav_hide_chatbot_note_author",
+        "name": "收藏隐藏ChatBot笔记作者",
+        "version": {
+          "min": "8.0.82.3240.0x28005210"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
         "key": "clicfg_fav_mp_author_index_enabled_android",
         "name": "收藏搜索文章作者名",
         "version": {
@@ -1213,6 +1261,16 @@
     },
     "configs": [
       {
+        "key": "clicfg_friend_request_notification_half_screen",
+        "name": "好友申请通知半屏",
+        "version": {
+          "min": "8.0.82.3240.0x28005210"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
         "key": "clicfg_android_contacts_filter_search",
         "name": "通讯录搜索联系人支持筛选",
         "version": {
@@ -1271,6 +1329,36 @@
       "name": "全局"
     },
     "configs": [
+      {
+        "key": "clicfg_android_poi_detail_preview",
+        "name": "发送位置页展示POI详情",
+        "version": {
+          "min": "8.0.82.3240.0x28005210"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_android_poi_recent_sent",
+        "name": "发送位置页展示最近使用",
+        "version": {
+          "min": "8.0.82.3240.0x28005210"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
+        "key": "clicfg_android_poi_select_from_fav",
+        "name": "发送位置页展示从收藏选择",
+        "version": {
+          "min": "8.0.82.3240.0x28005210"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
       {
         "key": "clicfg_settings_hearing_aid_android",
         "name": "设置页「声音清晰度增强」入口",
@@ -1358,6 +1446,16 @@
     },
     "configs": [
       {
+        "key": "clicfg_select_msg_ask_ai_android",
+        "name": "多选消息显示「问小微」",
+        "version": {
+          "min": "8.0.82.3240.0x28005210"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
         "key": "clicfg_forward_record_three_layer",
         "name": "合并转发聊天记录支持三层嵌套",
         "version": {
@@ -1438,6 +1536,24 @@
         "name": "通知显示内容「显示头像」",
         "version": {
           "min": "8.0.67.2980.0x28004310"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      }
+    ]
+  },
+  {
+    "group": {
+      "key": "OpenIM",
+      "name": "企微"
+    },
+    "configs": [
+      {
+        "key": "clicfg_openim_suffix_color_blue_and",
+        "name": "企微橙色后缀改蓝",
+        "version": {
+          "min": "8.0.82.3240.0x28005210"
         },
         "ui": {
           "type": "switch"
@@ -1596,6 +1712,16 @@
     },
     "configs": [
       {
+        "key": "clicfg_android_fts_chat_search_favorite_enabled",
+        "name": "查找聊天记录显示「已收藏」",
+        "version": {
+          "min": "8.0.82.3240.0x28005210"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
+      {
         "key": "clicfg_fts_taskbar_search_bar_new_style_android",
         "name": "下拉小程序搜索栏新样式",
         "version": {
@@ -1643,6 +1769,16 @@
       "name": "朋友圈"
     },
     "configs": [
+      {
+        "key": "clicfg_moments_like_easter_egg_android_view_entry_enabled_2026",
+        "name": "朋友圈点赞彩蛋查看入口",
+        "version": {
+          "min": "8.0.82.3240.0x28005210"
+        },
+        "ui": {
+          "type": "switch"
+        }
+      },
       {
         "key": "clicfg_android_sns_native_publish_dictation",
         "name": "朋友圈发表页语音输入",
