@@ -10,8 +10,6 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.Saver
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -21,8 +19,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import io.github.hdshare.wabtest.BuildConfig
 import io.github.hdshare.wabtest.core.test.ConfigItem
 import io.github.hdshare.wabtest.core.test.ConfigUiType
-import io.github.hdshare.wabtest.core.test.TestItem
-import io.github.hdshare.wabtest.util.JsonUtil
+import io.github.wlui.components.dialog.WLDialog
 import io.github.wlui.theme.WLTheme
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.delay
@@ -31,82 +28,67 @@ import kotlinx.coroutines.launch
 
 @Composable
 internal fun SettingsRoute(
-    groups: List<TestItem>,
+    state: SettingsState,
     onDismiss: () -> Unit,
     onRestart: () -> Unit,
-    onDeleteConfig: () -> Unit,
+    onDeleteConfig: () -> Boolean,
     onOpenLink: (String) -> Unit,
 ) {
-    val state = remember(groups) { SettingsState(groups) }
     val scope = rememberCoroutineScope()
     LaunchedEffect(state) { state.load() }
-    fun retryLoad() {
-        if (!state.busy) scope.launch(start = CoroutineStart.UNDISPATCHED) { state.load() }
+
+    fun runAction(action: suspend () -> Unit) {
+        scope.launch(start = CoroutineStart.UNDISPATCHED) { action() }
     }
-    SettingsContent(
-        groups = groups,
-        values = state.values,
-        onValueChanged = { config, value ->
-            if (state.loaded && !state.busy) {
-                scope.launch(start = CoroutineStart.UNDISPATCHED) { state.save(config, value) }
+
+    WLTheme {
+        SettingsContent(
+            state = state,
+            onValueChanged = { config, value -> runAction { state.save(config, value) } },
+            onToggleBeta = { runAction { state.toggleBeta() } },
+            onEnableAll = { runAction { state.enableAll() } },
+            onDeleteConfig = { runAction { state.deleteConfig(onDeleteConfig, onRestart) } },
+            onRestart = onRestart,
+            onOpenLink = onOpenLink,
+            onDismiss = onDismiss,
+            onRetryLoad = { runAction { state.load() } },
+        )
+        state.error?.let { failure ->
+            key(failure) {
+                WLDialog(
+                    title = failure.title,
+                    message = failure.message,
+                    onConfirm = state::clearError,
+                    onDismissRequest = state::clearError,
+                )
             }
-        },
-        onEnableAll = {
-            if (state.loaded && !state.busy) {
-                scope.launch(start = CoroutineStart.UNDISPATCHED) { state.enableAll() }
-            }
-        },
-        onDeleteConfig = onDeleteConfig,
-        onRestart = onRestart,
-        onOpenLink = onOpenLink,
-        onDismiss = onDismiss,
-        busy = state.busy,
-        valuesLoaded = state.loaded,
-        onRetryLoad = ::retryLoad,
-    )
-    val failure = state.error
-    SettingsFeedbackDialog(
-        visible = failure != null,
-        sessionKey = failure,
-        title = if (!state.loaded) "配置加载失败" else "发生异常",
-        message = failure?.message.orEmpty(),
-        confirmText = if (!state.loaded) "重试" else "确定",
-        cancelText = if (!state.loaded) "取消" else null,
-        onConfirm = {
-            state.clearError()
-            if (!state.loaded) retryLoad()
-        },
-        onDismiss = state::clearError,
-    )
+        }
+    }
 }
 
-private val BackStackSaver = Saver<List<SettingsPage>, String>(
-    save = { JsonUtil.toJson(it) },
-    restore = { JsonUtil.fromJson<List<SettingsPage>>(it) },
-)
-
 @Composable
-internal fun SettingsContent(
-    groups: List<TestItem>,
-    values: Map<String, String?>,
+private fun SettingsContent(
+    state: SettingsState,
     onValueChanged: (ConfigItem, String) -> Unit,
+    onToggleBeta: () -> Unit,
     onEnableAll: () -> Unit,
     onDeleteConfig: () -> Unit,
     onRestart: () -> Unit,
     onOpenLink: (String) -> Unit,
     onDismiss: () -> Unit,
+    onRetryLoad: () -> Unit,
     modifier: Modifier = Modifier,
-    busy: Boolean = false,
-    valuesLoaded: Boolean = true,
-    onRetryLoad: () -> Unit = {},
 ) {
-    var backStack by rememberSaveable(stateSaver = BackStackSaver) { mutableStateOf(listOf(SettingsPage())) }
+    val groups = state.groups
+    val betaCount = state.betaCount
+    val showBeta = state.showBeta
+    val busy = state.busy
+    val valuesLoaded = state.loaded
+    var backStack by remember { mutableStateOf(listOf(SettingsPage())) }
     val savedPages = rememberSaveableStateHolder()
-    var choiceId by rememberSaveable { mutableStateOf<String?>(null) }
-    var editorId by rememberSaveable { mutableStateOf<String?>(null) }
-    var choiceVisible by rememberSaveable { mutableStateOf(false) }
-    var confirmEnableAll by rememberSaveable { mutableStateOf(false) }
-    var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    var selectedConfig by remember { mutableStateOf<ConfigItem?>(null) }
+    var confirmEnableAll by remember { mutableStateOf(false) }
+    var confirmDelete by remember { mutableStateOf(false) }
 
     var showProgress by remember(busy) { mutableStateOf(false) }
     LaunchedEffect(busy) {
@@ -115,83 +97,108 @@ internal fun SettingsContent(
             showProgress = true
         }
     }
-    val page = backStack.last()
-    val configs = remember(groups) { groups.flatMap { it.configs } }
+
+    val pageIndex = backStack.visiblePageIndex(state)
+    val page = backStack[pageIndex]
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
-    fun navigate(next: SettingsPage) {
+
+    fun clearInputFocus() {
         focus.clearFocus()
         keyboard?.hide()
+    }
+
+    fun navigate(next: SettingsPage) {
+        clearInputFocus()
         backStack = backStack + next
     }
+
+    fun popTo(index: Int) {
+        clearInputFocus()
+        for (removed in backStack.lastIndex downTo (index + 1)) {
+            savedPages.removeState(removed)
+        }
+        backStack = backStack.take(index + 1)
+    }
+
+    if (pageIndex < backStack.lastIndex) {
+        LaunchedEffect(backStack, pageIndex) { popTo(pageIndex) }
+    }
+
     fun back() {
-        focus.clearFocus()
-        keyboard?.hide()
-        if (backStack.size > 1) {
-            savedPages.removeState(backStack.lastIndex)
-            backStack = backStack.dropLast(1)
-        } else {
+        if (pageIndex > 0) {
+            popTo(pageIndex - 1)
+        } else if (!state.writing) {
+            clearInputFocus()
             onDismiss()
         }
     }
+
     BackHandler(onBack = ::back)
+
     fun action(action: SettingsAction) {
         when (action) {
             SettingsAction.MANUAL -> navigate(SettingsPage(SettingsPageKind.MANUAL))
             SettingsAction.DEBUG -> navigate(SettingsPage(SettingsPageKind.DEBUG))
             SettingsAction.TROUBLESHOOTING -> navigate(SettingsPage(SettingsPageKind.TROUBLESHOOTING))
             SettingsAction.ABOUT -> navigate(SettingsPage(SettingsPageKind.ABOUT))
-            SettingsAction.ENABLE_ALL -> if (valuesLoaded && !busy) confirmEnableAll = true
+            SettingsAction.ENABLE_ALL -> if (valuesLoaded) confirmEnableAll = true else onRetryLoad()
+            SettingsAction.SHOW_BETA -> if (showBeta || valuesLoaded) onToggleBeta() else onRetryLoad()
             SettingsAction.DELETE_CONFIG -> if (!busy) confirmDelete = true
-            SettingsAction.RESTART -> if (!busy) onRestart()
-            SettingsAction.PROJECT -> onOpenLink("https://github.com/HdShare/WABTest")
-            SettingsAction.TELEGRAM_CHANNEL -> onOpenLink("https://t.me/Hd_WAuxiliary_CI")
-            SettingsAction.TELEGRAM_GROUP -> onOpenLink("https://t.me/Hd_WAuxiliary")
+            SettingsAction.RESTART -> if (!state.writing) onRestart()
+            SettingsAction.PROJECT, SettingsAction.TELEGRAM_CHANNEL, SettingsAction.TELEGRAM_GROUP ->
+                action.url?.let(onOpenLink)
         }
     }
 
-    savedPages.SaveableStateProvider(backStack.lastIndex) {
+    savedPages.SaveableStateProvider(pageIndex) {
         val searchState = rememberTextFieldState()
         val listState = rememberLazyListState()
         val query = searchState.text.toString().trim()
         if (page.kind == SettingsPageKind.SEARCH) {
             LaunchedEffect(searchState, listState) {
-                snapshotFlow { searchState.text.toString() }.drop(1).collect { listState.scrollToItem(0) }
+                snapshotFlow { searchState.text.toString() }
+                    .drop(1)
+                    .collect { listState.scrollToItem(0) }
             }
         }
-        val rows = remember(groups, page, query) { page.rows(groups, query) }
+        val rows = remember(groups, betaCount, page, query, showBeta) {
+            page.rows(groups, betaCount, query, showBeta)
+        }
         val title = when (page.kind) {
             SettingsPageKind.HOME -> BuildConfig.APP_NAME
             SettingsPageKind.GROUP -> groups.getOrNull(page.groupIndex)?.group?.name.orEmpty()
-            SettingsPageKind.MANUAL -> "手动配置"
-            SettingsPageKind.DEBUG -> "调试功能"
-            SettingsPageKind.TROUBLESHOOTING -> "故障排查"
+            SettingsPageKind.MANUAL -> SettingsAction.MANUAL.title
+            SettingsPageKind.DEBUG -> SettingsAction.DEBUG.title
+            SettingsPageKind.TROUBLESHOOTING -> SettingsAction.TROUBLESHOOTING.title
             SettingsPageKind.ABOUT, SettingsPageKind.SEARCH -> ""
         }
-        val ui = SettingsPageUiState(page, title, groups, rows, values, busy, valuesLoaded, showProgress)
+        val ui = SettingsPageUiState(
+            settings = state,
+            page = page,
+            title = title,
+            rows = rows,
+            showProgress = showProgress,
+        )
         val actions = SettingsPageActions(
             onBack = ::back,
-            onSearch = { navigate(SettingsPage(
-                SettingsPageKind.SEARCH,
-                manualOnly = page.kind == SettingsPageKind.MANUAL,
-            )) },
-            onRowClick = { row ->
-                if (row.isEnabled(busy, valuesLoaded)) when (row) {
-                    is SettingsRow.Group -> navigate(SettingsPage(
-                        SettingsPageKind.GROUP,
-                        groupIndex = row.index,
-                    ))
-                    is SettingsRow.Config -> when (row.item.ui.type) {
-                        ConfigUiType.SINGLE_CHOICE -> {
-                            choiceId = row.item.id
-                            choiceVisible = true
-                        }
-                        ConfigUiType.INPUT -> {
-                            focus.clearFocus()
-                            keyboard?.hide()
-                            editorId = row.item.id
-                        }
-                        ConfigUiType.SWITCH -> Unit
+            onSearch = {
+                navigate(
+                    SettingsPage(
+                        SettingsPageKind.SEARCH,
+                        groupIndex = page.groupIndex,
+                        manualOnly = page.kind == SettingsPageKind.MANUAL,
+                        groupOnly = page.kind == SettingsPageKind.GROUP,
+                    ),
+                )
+            },
+            onRowClick = click@{ row ->
+                if (!row.isEnabled(state)) return@click
+                when (row) {
+                    is SettingsRow.Group -> navigate(SettingsPage(SettingsPageKind.GROUP, groupIndex = row.index))
+                    is SettingsRow.Config -> if (row.item.ui.type != ConfigUiType.SWITCH) {
+                        clearInputFocus()
+                        selectedConfig = row.item
                     }
                     is SettingsRow.Action -> action(row.action)
                 }
@@ -200,70 +207,61 @@ internal fun SettingsContent(
             onRestart = { action(SettingsAction.RESTART) },
             onRetryLoad = onRetryLoad,
         )
-        WLTheme {
-            WLSettingsPage(
-                ui = ui,
-                actions = actions,
-                searchState = searchState,
-                listState = listState,
-                modifier = modifier,
-            )
-        }
-    }
-    val editor = editorId?.let { id -> configs.firstOrNull { it.id == id } }
-    if (valuesLoaded && editor != null) key(editor.id) {
-        WLSettingsInputSheet(
-            title = editor.name.ifBlank { editor.key },
-            initialValue = values[editor.id].orEmpty(),
-            enabled = !busy,
-            onSubmit = { value ->
-                editorId = null
-                if (!busy && values[editor.id] != value) onValueChanged(editor, value)
-            },
-            onDismissRequest = { editorId = null },
+        SettingsPageView(
+            ui = ui,
+            actions = actions,
+            searchState = searchState,
+            listState = listState,
+            modifier = modifier,
         )
     }
-    val choice = choiceId?.let { id -> configs.firstOrNull { it.id == id } }
-    val options = remember(choiceId, choice) { choice?.ui?.options?.map { it.copy() }.orEmpty() }
-    SettingsSelectionSheet(
-        visible = choiceVisible && valuesLoaded && choice != null,
-        title = choice?.name?.ifBlank { "选择" } ?: "选择",
-        options = options.map { it.alias },
-        selectedIndex = options.indexOfFirst { it.value == choice?.let { values[it.id] } }.takeIf { it >= 0 },
-        enabled = !busy,
-        onSelected = { index ->
-            choiceVisible = false
-            val option = options.getOrNull(index)
-            if (!busy && choice != null && option != null && values[choice.id] != option.value) {
-                onValueChanged(choice, option.value)
-            }
-        },
-        onDismiss = { choiceVisible = false },
-    )
-    SettingsFeedbackDialog(
-        visible = confirmEnableAll,
-        title = "一键开启",
-        message = "将开启所有分组中的开关配置，是否继续？",
-        confirmText = "开启",
-        cancelText = "取消",
-        confirmEnabled = valuesLoaded && !busy,
-        onConfirm = {
-            confirmEnableAll = false
-            if (valuesLoaded && !busy) onEnableAll()
-        },
-        onDismiss = { confirmEnableAll = false },
-    )
-    SettingsFeedbackDialog(
-        visible = confirmDelete,
-        title = "删除配置",
-        message = "将清除当前账号的实验配置文件，成功后重启微信。",
-        confirmText = "删除",
-        cancelText = "取消",
-        confirmEnabled = !busy,
-        onConfirm = {
-            confirmDelete = false
-            if (!busy) onDeleteConfig()
-        },
-        onDismiss = { confirmDelete = false },
-    )
+
+    val config = selectedConfig
+    if (valuesLoaded && config != null) {
+        SettingsConfigSheet(
+            config = config,
+            value = state.values[config.id],
+            enabled = !busy,
+            onSubmit = { value ->
+                selectedConfig = null
+                onValueChanged(config, value)
+            },
+            onDismiss = { selectedConfig = null },
+        )
+    }
+
+    if (confirmEnableAll) {
+        val skipped = state.unavailableSwitchCount
+        WLDialog(
+            title = SettingsAction.ENABLE_ALL.title,
+            message = buildString {
+                append(if (showBeta) "将开启测试和稳定分组中的开关配置" else "将开启稳定分组中的开关配置")
+                if (skipped > 0) append("，跳过 $skipped 个读取失败的开关")
+                append("，是否继续？")
+            },
+            confirmText = "开启",
+            cancelText = "取消",
+            confirmEnabled = valuesLoaded && !busy,
+            onConfirm = {
+                confirmEnableAll = false
+                onEnableAll()
+            },
+            onDismissRequest = { confirmEnableAll = false },
+        )
+    }
+
+    if (confirmDelete) {
+        WLDialog(
+            title = SettingsAction.DELETE_CONFIG.title,
+            message = "将清除当前账号的实验配置文件，成功后重启微信。",
+            confirmText = "删除",
+            cancelText = "取消",
+            confirmEnabled = !busy,
+            onConfirm = {
+                confirmDelete = false
+                if (!busy) onDeleteConfig()
+            },
+            onDismissRequest = { confirmDelete = false },
+        )
+    }
 }

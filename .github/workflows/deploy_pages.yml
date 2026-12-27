@@ -6,8 +6,8 @@ on:
     paths:
       - ".github/scripts/build_preview_data.py"
       - ".github/workflows/deploy_pages.yml"
-      - "app/src/main/assets/test.json"
-      - "previews/**"
+      - "app/src/main/assets/abtest.json"
+      - "web/**"
   workflow_dispatch:
 
 permissions:
@@ -39,7 +39,7 @@ jobs:
       - name: Upload Artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: previews
+          path: web
 
   deploy:
     if: github.repository == 'HdShare/WABTest'

@@ -8,7 +8,7 @@ on:
       - '!.github/**'
       - '.github/workflows/**'
       - '.github/dependencies/**'
-      - '!previews/**'
+      - '!web/**'
       - '!.editorconfig'
       - '!.gitignore'
       - '!renovate.json'
@@ -58,6 +58,7 @@ jobs:
           path: |
             app/build/outputs/apk/modern/release/*.apk
             app/build/outputs/apk/legacy/release/*.apk
+          if-no-files-found: error
           name: WABTest-release-${{ github.event.head_commit.id }}
 
   tg-bot-api:
@@ -143,11 +144,13 @@ jobs:
            --arg author "$COMMIT_AUTHOR" \
            --arg url "$COMMIT_URL" \
            '{blocks:[
-              {type:"document",document:{type:"document",media:"attach://modern"},caption:{text:"Modern · 现代模块"}},
-              {type:"document",document:{type:"document",media:"attach://legacy"},caption:{text:"Legacy · 传统模块"}},
+              {type:"document",document:{type:"document",media:"attach://modern"},caption:{text:"Modern · 现代模块 (API 101+)"}},
+              {type:"details",summary:"传统模块 (API 82)",is_open:false,blocks:[
+                {type:"document",document:{type:"document",media:"attach://legacy"},caption:{text:"Legacy · 传统模块 (API 82)"}}
+              ]},
               {type:"divider"},
               {type:"paragraph",text:"New push to GitHub!"},
-              {type:"pre",text:$message},
+              {type:"blockquote",blocks:[{type:"paragraph",text:$message}]},
               {type:"paragraph",text:[
                 "by ",{type:"code",text:$author},"\n",
                 "See commit detail ",{type:"url",text:"here",url:$url}

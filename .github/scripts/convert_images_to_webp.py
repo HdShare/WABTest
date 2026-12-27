@@ -29,7 +29,7 @@ except ImportError:
 
 SOURCE_SUFFIXES = {".png", ".jpg", ".jpeg"}
 THUMBNAIL_SUFFIX = ".thumb.webp"
-DEFAULT_DIRECTORY = Path(__file__).resolve().parents[2] / "previews" / "config"
+DEFAULT_DIRECTORY = Path(__file__).resolve().parents[2] / "web" / "abtest"
 
 
 @dataclass(frozen=True)

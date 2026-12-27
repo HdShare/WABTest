@@ -8,7 +8,7 @@ import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.highcapable.yukihookapi.extension.kavaref.hook
 import com.highcapable.yukihookapi.hook.entity.YukiBaseHooker
 import io.github.hdshare.wabtest.hook.HostData.toHostClazzOrNull
-import io.github.hdshare.wabtest.ui.screen.settings.SettingDialog
+import io.github.hdshare.wabtest.ui.screen.settings.SettingsDialog
 
 object SettingHooker : YukiBaseHooker() {
     private const val NEW_BASE_SETTING_CLASS = "com.tencent.mm.plugin.setting.ui.setting_new.base.BaseSettingPrefUI"
@@ -33,7 +33,7 @@ object SettingHooker : YukiBaseHooker() {
                     if (instanceOrNull?.javaClass?.name != NEW_SETTING_CLASS) return@after
                     val activity = instance<Activity>()
                     activity.addTextOptionMenu(itemId = hashCode(), text = "AB") {
-                        SettingDialog.show(activity)
+                        SettingsDialog.show(activity)
                         true
                     }
                 }
@@ -47,7 +47,7 @@ object SettingHooker : YukiBaseHooker() {
                 after {
                     val activity = instance<Activity>()
                     activity.addTextOptionMenu(itemId = hashCode(), text = "AB") {
-                        SettingDialog.show(activity)
+                        SettingsDialog.show(activity)
                         true
                     }
                 }

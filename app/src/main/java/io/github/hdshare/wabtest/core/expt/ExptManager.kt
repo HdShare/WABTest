@@ -6,8 +6,11 @@ import io.github.hdshare.wabtest.hook.wrapper.MMKVWrapper
 import io.github.hdshare.wabtest.util.Base64Util
 import io.github.hdshare.wabtest.util.JsonUtil
 import java.io.File
+import java.io.IOException
+import java.nio.file.Files
 
 object ExptManager {
+    // TODO 切换账号有问题 预期 待修复
     private val uin by lazy { ConfigWrapper.get("system_config_prefs").getUin() }
     private val appKeyName by lazy { "${uin}_WxExptAppKeyMmkv" }
     private val appKeyMmkv by lazy { MMKVWrapper.get(appKeyName, MMKVWrapper.SINGLE_PROCESS_MODE) }
@@ -22,8 +25,17 @@ object ExptManager {
     }
 
     fun delMmkvFiles(): Boolean {
-        val (appKeyFile, appIdFile) = getMmkvFiles()
-        return appKeyFile.delete() && appIdFile.delete()
+        var success = true
+        for (file in getMmkvFiles()) {
+            try {
+                Files.deleteIfExists(file.toPath())
+            } catch (_: IOException) {
+                success = false
+            } catch (_: SecurityException) {
+                success = false
+            }
+        }
+        return success
     }
 
     fun getValue(exptKey: String): String? {
