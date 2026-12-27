@@ -795,6 +795,10 @@
       display: none
     }
 
+    .viewer img.v-loading {
+      visibility: hidden
+    }
+
     .v-missing {
       flex: none;
       width: min(100%, 460px);
@@ -1335,6 +1339,17 @@
       let loadFailed = false;
       let toastTimer = 0;
 
+      // Reused viewer images keep the previous bitmap until the new one loads; hide them meanwhile.
+      function loadImage(img, url) {
+        img.classList.add('v-loading');
+        const reveal = () => {
+          if (img.getAttribute('src') === url) img.classList.remove('v-loading');
+        };
+        img.onload = reveal;
+        img.src = url;
+        if (img.complete && img.naturalWidth) reveal();
+      }
+
       const sectionLabel = (s) => SECTION_LABEL[s] || s;
       const clean = (v) => String(v || '').trim().replace(/[+]$/, '');
       const shortVersion = (v) => clean(v).split('.').slice(0, 3).join('.');
@@ -1607,7 +1622,7 @@
         if (!has) { img.removeAttribute('src'); img.alt = ''; return; }
         img.alt = it.name + ' · ' + label;
         img.onerror = () => { img.hidden = true; fillEmpty(missing, '⊘', label + '版截图加载失败', kind + '.webp'); missing.hidden = false; };
-        img.src = imagePath(it, kind, false);
+        loadImage(img, imagePath(it, kind, false));
       }
 
       function renderViewer() {
@@ -1631,8 +1646,8 @@
         if (it.ignored) fillEmpty($('v-overlay-missing'), '—', '无需预览', it.reason, true);
         else fillEmpty($('v-overlay-missing'), '⊘', '需要新旧两张截图', '滑块和闪切要两张都在，这一项请用「并排」查看');
         if (both) {
-          $('v-base').src = imagePath(it, 'old', false);
-          $('v-over').src = imagePath(it, 'new', false);
+          loadImage($('v-base'), imagePath(it, 'old', false));
+          loadImage($('v-over'), imagePath(it, 'new', false));
           $('v-base').alt = it.name + ' · 旧';
           $('v-over').alt = it.name + ' · 新';
         } else {
